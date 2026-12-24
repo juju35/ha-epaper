@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Már be van állítva: a kijelzőket az integráció oldalán add hozzá.",
+      "reconfigure_successful": "Mentve."
+    },
+    "step": {
+      "user": {
+        "title": "Mit mutatnak a kijelzők",
+        "description": "Minden választható, és később módosítható. A kijelzőket ezután, az integráció oldalán lehet hozzáadni.",
+        "data": {
+          "weather": "Időjárás",
+          "calendars": "Naptárak",
+          "bins": "Szemétszállítás",
+          "rooms": "Szobahőmérsékletek",
+          "openings": "Ajtók, ablakok és szivárgások",
+          "things": "Egyéb entitások",
+          "delay": "Jelezze, ami nyitva marad ennyi idő után"
+        },
+        "data_description": {
+          "bins": "Naptárak elszállításonként egy eseménnyel. A kuka színe a nevéből adódik: sárga, üveg, papír…",
+          "things": "Zárak, riasztó, készülékek, személyek… az állapotukkal együtt."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Időjárás",
+          "calendars": "Naptárak",
+          "bins": "Szemétszállítás",
+          "rooms": "Szobahőmérsékletek",
+          "openings": "Ajtók, ablakok és szivárgások",
+          "things": "Egyéb entitások",
+          "delay": "Jelezze, ami nyitva marad ennyi idő után"
+        },
+        "data_description": {
+          "bins": "Naptárak elszállításonként egy eseménnyel. A kuka színe a nevéből adódik: sárga, üveg, papír…",
+          "things": "Zárak, riasztó, készülékek, személyek… az állapotukkal együtt."
+        },
+        "title": "Mit mutatnak a kijelzők",
+        "description": "Minden választható, és később módosítható. A kijelzőket ezután, az integráció oldalán lehet hozzáadni."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Kijelző hozzáadása",
+        "reconfigure": "Kijelző módosítása"
+      },
+      "entry_type": "Kijelző",
+      "step": {
+        "user": {
+          "title": "A kijelző",
+          "data": {
+            "name": "Név",
+            "model": "Modell",
+            "orientation": "Tájolás",
+            "style": "Stílus",
+            "minutes": "Legfeljebb egy új kép ennyi időnként"
+          }
+        },
+        "reconfigure": {
+          "title": "A kijelző",
+          "data": {
+            "name": "Név",
+            "model": "Modell",
+            "orientation": "Tájolás",
+            "style": "Stílus",
+            "minutes": "Legfeljebb egy új kép ennyi időnként"
+          }
+        },
+        "size": {
+          "title": "Másik kijelző",
+          "data": {
+            "width": "Szélesség",
+            "height": "Magasság",
+            "inks": "Színek"
+          }
+        },
+        "way": {
+          "title": "Hogyan kapja meg a képet",
+          "data": {
+            "delivery": "Kézbesítés"
+          }
+        },
+        "target": {
+          "title": "Hová kerül a kép",
+          "data": {
+            "device": "Eszköz",
+            "frame": "Keret",
+            "script": "Szkript",
+            "webhook": "Webhook címe"
+          }
+        }
+      },
+      "error": {
+        "https": "A címnek https:// kezdetűnek kell lennie"
+      },
+      "abort": {
+        "reconfigure_successful": "Mentve."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Újrarajzolás"
+      },
+      "pair": {
+        "name": "Másik eszköz párosítása"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Képernyő"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Megjelenítve",
+        "state": {
+          "auto": "Automatikus",
+          "day": "Nap",
+          "weather": "Időjárás",
+          "bins": "Szemét",
+          "week": "Hét",
+          "home": "Ház"
+        }
+      },
+      "style": {
+        "name": "Stílus",
+        "state": {
+          "landscape": "Tájkép",
+          "poster": "Plakát",
+          "gazette": "Újság"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Állapot",
+        "state": {
+          "waiting": "Várakozik",
+          "ready": "Kész",
+          "sent": "Elküldve",
+          "failed": "Sikertelen"
+        }
+      },
+      "drawn": {
+        "name": "Utolsó kép"
+      },
+      "seen": {
+        "name": "Utolsó látogatás"
+      },
+      "voltage": {
+        "name": "Akkumulátorfeszültség"
+      },
+      "signal": {
+        "name": "Wi-Fi-jel"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Fekvő",
+        "portrait": "Álló",
+        "landscape_flipped": "Fekvő, fejjel lefelé",
+        "portrait_flipped": "Álló, fejjel lefelé"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Másik kijelző…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Fekete, fehér",
+        "bwr": "Fekete, fehér, piros",
+        "bwy": "Fekete, fehér, sárga",
+        "bwry": "Fekete, fehér, piros, sárga",
+        "colour6": "6 szín",
+        "colour7": "7 szín",
+        "grey4": "4 szürkeárnyalat",
+        "grey16": "16 szürkeárnyalat"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Egy címről tölti le (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, a Home Assistant szolgálja ki",
+        "trmnl_cloud": "TRMNL, a saját felhőjén át (webhook)",
+        "script": "Saját szkript",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

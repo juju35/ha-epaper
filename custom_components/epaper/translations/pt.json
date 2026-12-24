@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Já configurado: adicione os seus ecrãs na página dele.",
+      "reconfigure_successful": "Guardado."
+    },
+    "step": {
+      "user": {
+        "title": "O que os ecrãs contam",
+        "description": "Tudo é opcional e pode ser alterado depois. Os ecrãs adicionam-se a seguir, na página da integração.",
+        "data": {
+          "weather": "Meteorologia",
+          "calendars": "Calendários",
+          "bins": "Recolha do lixo",
+          "rooms": "Temperaturas das divisões",
+          "openings": "Portas, janelas e fugas",
+          "things": "Outras entidades",
+          "delay": "Avisar do que fica aberto após"
+        },
+        "data_description": {
+          "bins": "Calendários com um evento por recolha. A cor de um contentor vem do nome: amarelo, vidro, papel…",
+          "things": "Fechaduras, alarme, aparelhos, pessoas… mostrados com o seu estado."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Meteorologia",
+          "calendars": "Calendários",
+          "bins": "Recolha do lixo",
+          "rooms": "Temperaturas das divisões",
+          "openings": "Portas, janelas e fugas",
+          "things": "Outras entidades",
+          "delay": "Avisar do que fica aberto após"
+        },
+        "data_description": {
+          "bins": "Calendários com um evento por recolha. A cor de um contentor vem do nome: amarelo, vidro, papel…",
+          "things": "Fechaduras, alarme, aparelhos, pessoas… mostrados com o seu estado."
+        },
+        "title": "O que os ecrãs contam",
+        "description": "Tudo é opcional e pode ser alterado depois. Os ecrãs adicionam-se a seguir, na página da integração."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Adicionar um ecrã",
+        "reconfigure": "Alterar o ecrã"
+      },
+      "entry_type": "Ecrã",
+      "step": {
+        "user": {
+          "title": "O ecrã",
+          "data": {
+            "name": "Nome",
+            "model": "Modelo",
+            "orientation": "Orientação",
+            "style": "Estilo",
+            "minutes": "No máximo uma nova imagem a cada"
+          }
+        },
+        "reconfigure": {
+          "title": "O ecrã",
+          "data": {
+            "name": "Nome",
+            "model": "Modelo",
+            "orientation": "Orientação",
+            "style": "Estilo",
+            "minutes": "No máximo uma nova imagem a cada"
+          }
+        },
+        "size": {
+          "title": "Outro ecrã",
+          "data": {
+            "width": "Largura",
+            "height": "Altura",
+            "inks": "Tintas"
+          }
+        },
+        "way": {
+          "title": "Como recebe a sua imagem",
+          "data": {
+            "delivery": "Envio"
+          }
+        },
+        "target": {
+          "title": "Para onde vai a imagem",
+          "data": {
+            "device": "Dispositivo",
+            "frame": "Moldura",
+            "script": "Script",
+            "webhook": "Endereço do webhook"
+          }
+        }
+      },
+      "error": {
+        "https": "O endereço tem de começar por https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Guardado."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Redesenhar"
+      },
+      "pair": {
+        "name": "Emparelhar outro dispositivo"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Ecrã"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Conteúdo",
+        "state": {
+          "auto": "Automático",
+          "day": "Dia",
+          "weather": "Meteorologia",
+          "bins": "Lixo",
+          "week": "Semana",
+          "home": "Casa"
+        }
+      },
+      "style": {
+        "name": "Estilo",
+        "state": {
+          "landscape": "Paisagem",
+          "poster": "Cartaz",
+          "gazette": "Jornal"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Estado",
+        "state": {
+          "waiting": "Em espera",
+          "ready": "Pronto",
+          "sent": "Enviado",
+          "failed": "Falhou"
+        }
+      },
+      "drawn": {
+        "name": "Última imagem"
+      },
+      "seen": {
+        "name": "Última visita"
+      },
+      "voltage": {
+        "name": "Tensão da bateria"
+      },
+      "signal": {
+        "name": "Sinal Wi-Fi"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Horizontal",
+        "portrait": "Vertical",
+        "landscape_flipped": "Horizontal, invertido",
+        "portrait_flipped": "Vertical, invertido"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Outro ecrã…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Preto, branco",
+        "bwr": "Preto, branco, vermelho",
+        "bwy": "Preto, branco, amarelo",
+        "bwry": "Preto, branco, vermelho, amarelo",
+        "colour6": "6 cores",
+        "colour7": "7 cores",
+        "grey4": "4 cinzentos",
+        "grey16": "16 cinzentos"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Lê-a num endereço (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, servido pelo Home Assistant",
+        "trmnl_cloud": "TRMNL, através da sua cloud (webhook)",
+        "script": "O seu próprio script",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

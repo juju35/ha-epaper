@@ -1,0 +1,15 @@
+{
+  "domain": "epaper",
+  "name": "E-paper",
+  "after_dependencies": ["calendar", "opendisplay", "script", "sun", "weather"],
+  "categories": ["diy_makers"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["http", "media_source"],
+  "documentation": "https://github.com/juju35/ha-epaper",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/juju35/ha-epaper/issues",
+  "requirements": ["numpy>=2.0.0"],
+  "version": "1.0.0"
+}

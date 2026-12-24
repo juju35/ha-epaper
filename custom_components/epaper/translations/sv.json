@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Redan inställt: lägg till dina skärmar på integrationens sida.",
+      "reconfigure_successful": "Sparat."
+    },
+    "step": {
+      "user": {
+        "title": "Vad skärmarna berättar",
+        "description": "Allt är valfritt och kan ändras senare. Skärmarna läggs till sedan, på integrationens sida.",
+        "data": {
+          "weather": "Väder",
+          "calendars": "Kalendrar",
+          "bins": "Sophämtning",
+          "rooms": "Rumstemperaturer",
+          "openings": "Dörrar, fönster och läckor",
+          "things": "Andra entiteter",
+          "delay": "Meddela det som fortfarande är öppet efter"
+        },
+        "data_description": {
+          "bins": "Kalendrar med en händelse per hämtning. Tunnans färg kommer från namnet: gul, glas, papper…",
+          "things": "Lås, larm, apparater, personer… visas med sitt tillstånd."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Väder",
+          "calendars": "Kalendrar",
+          "bins": "Sophämtning",
+          "rooms": "Rumstemperaturer",
+          "openings": "Dörrar, fönster och läckor",
+          "things": "Andra entiteter",
+          "delay": "Meddela det som fortfarande är öppet efter"
+        },
+        "data_description": {
+          "bins": "Kalendrar med en händelse per hämtning. Tunnans färg kommer från namnet: gul, glas, papper…",
+          "things": "Lås, larm, apparater, personer… visas med sitt tillstånd."
+        },
+        "title": "Vad skärmarna berättar",
+        "description": "Allt är valfritt och kan ändras senare. Skärmarna läggs till sedan, på integrationens sida."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Lägg till en skärm",
+        "reconfigure": "Ändra skärmen"
+      },
+      "entry_type": "Skärm",
+      "step": {
+        "user": {
+          "title": "Skärmen",
+          "data": {
+            "name": "Namn",
+            "model": "Modell",
+            "orientation": "Riktning",
+            "style": "Stil",
+            "minutes": "Högst en ny bild var"
+          }
+        },
+        "reconfigure": {
+          "title": "Skärmen",
+          "data": {
+            "name": "Namn",
+            "model": "Modell",
+            "orientation": "Riktning",
+            "style": "Stil",
+            "minutes": "Högst en ny bild var"
+          }
+        },
+        "size": {
+          "title": "En annan skärm",
+          "data": {
+            "width": "Bredd",
+            "height": "Höjd",
+            "inks": "Färger"
+          }
+        },
+        "way": {
+          "title": "Så får den sin bild",
+          "data": {
+            "delivery": "Leverans"
+          }
+        },
+        "target": {
+          "title": "Vart bilden skickas",
+          "data": {
+            "device": "Enhet",
+            "frame": "Ram",
+            "script": "Skript",
+            "webhook": "Webhook-adress"
+          }
+        }
+      },
+      "error": {
+        "https": "Adressen måste börja med https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Sparat."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Rita om"
+      },
+      "pair": {
+        "name": "Para ihop en annan enhet"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Skärm"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Visas",
+        "state": {
+          "auto": "Automatiskt",
+          "day": "Dag",
+          "weather": "Väder",
+          "bins": "Sopor",
+          "week": "Vecka",
+          "home": "Hus"
+        }
+      },
+      "style": {
+        "name": "Stil",
+        "state": {
+          "landscape": "Landskap",
+          "poster": "Affisch",
+          "gazette": "Tidning"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Väntar",
+          "ready": "Klar",
+          "sent": "Skickad",
+          "failed": "Misslyckades"
+        }
+      },
+      "drawn": {
+        "name": "Senaste bilden"
+      },
+      "seen": {
+        "name": "Senaste besöket"
+      },
+      "voltage": {
+        "name": "Batterispänning"
+      },
+      "signal": {
+        "name": "Wi-Fi-signal"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Liggande",
+        "portrait": "Stående",
+        "landscape_flipped": "Liggande, upp och ner",
+        "portrait_flipped": "Stående, upp och ner"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "En annan skärm…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Svart, vit",
+        "bwr": "Svart, vit, röd",
+        "bwy": "Svart, vit, gul",
+        "bwry": "Svart, vit, röd, gul",
+        "colour6": "6 färger",
+        "colour7": "7 färger",
+        "grey4": "4 gråtoner",
+        "grey16": "16 gråtoner"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Den hämtar den på en adress (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, betjänad av Home Assistant",
+        "trmnl_cloud": "TRMNL, via dess moln (webhook)",
+        "script": "Ditt eget skript",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

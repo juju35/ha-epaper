@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Već je podešeno: dodajte ekrane na stranici integracije.",
+      "reconfigure_successful": "Sačuvano."
+    },
+    "step": {
+      "user": {
+        "title": "Šta ekrani prikazuju",
+        "description": "Sve je neobavezno i može se kasnije promeniti. Ekrani se zatim dodaju na stranici integracije.",
+        "data": {
+          "weather": "Vreme",
+          "calendars": "Kalendari",
+          "bins": "Odvoz smeća",
+          "rooms": "Temperature soba",
+          "openings": "Vrata, prozori i curenja",
+          "things": "Drugi entiteti",
+          "delay": "Javi šta ostaje otvoreno posle"
+        },
+        "data_description": {
+          "bins": "Kalendari sa jednim događajem po odvozu. Boja kante dolazi iz njenog naziva: žuta, staklo, papir…",
+          "things": "Brave, alarm, uređaji, osobe… prikazani sa svojim stanjem."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Vreme",
+          "calendars": "Kalendari",
+          "bins": "Odvoz smeća",
+          "rooms": "Temperature soba",
+          "openings": "Vrata, prozori i curenja",
+          "things": "Drugi entiteti",
+          "delay": "Javi šta ostaje otvoreno posle"
+        },
+        "data_description": {
+          "bins": "Kalendari sa jednim događajem po odvozu. Boja kante dolazi iz njenog naziva: žuta, staklo, papir…",
+          "things": "Brave, alarm, uređaji, osobe… prikazani sa svojim stanjem."
+        },
+        "title": "Šta ekrani prikazuju",
+        "description": "Sve je neobavezno i može se kasnije promeniti. Ekrani se zatim dodaju na stranici integracije."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Dodaj ekran",
+        "reconfigure": "Izmeni ekran"
+      },
+      "entry_type": "Ekran",
+      "step": {
+        "user": {
+          "title": "Ekran",
+          "data": {
+            "name": "Naziv",
+            "model": "Model",
+            "orientation": "Orijentacija",
+            "style": "Stil",
+            "minutes": "Najviše jedna nova slika na svakih"
+          }
+        },
+        "reconfigure": {
+          "title": "Ekran",
+          "data": {
+            "name": "Naziv",
+            "model": "Model",
+            "orientation": "Orijentacija",
+            "style": "Stil",
+            "minutes": "Najviše jedna nova slika na svakih"
+          }
+        },
+        "size": {
+          "title": "Drugi ekran",
+          "data": {
+            "width": "Širina",
+            "height": "Visina",
+            "inks": "Boje"
+          }
+        },
+        "way": {
+          "title": "Kako dobija sliku",
+          "data": {
+            "delivery": "Dostava"
+          }
+        },
+        "target": {
+          "title": "Kuda ide slika",
+          "data": {
+            "device": "Uređaj",
+            "frame": "Okvir",
+            "script": "Skripta",
+            "webhook": "Adresa vebhuka"
+          }
+        }
+      },
+      "error": {
+        "https": "Adresa mora počinjati sa https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Sačuvano."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Nacrtaj ponovo"
+      },
+      "pair": {
+        "name": "Upari drugi uređaj"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Ekran"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Prikaz",
+        "state": {
+          "auto": "Automatski",
+          "day": "Dan",
+          "weather": "Vreme",
+          "bins": "Smeće",
+          "week": "Nedelja",
+          "home": "Kuća"
+        }
+      },
+      "style": {
+        "name": "Stil",
+        "state": {
+          "landscape": "Pejzaž",
+          "poster": "Plakat",
+          "gazette": "Novine"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Čeka",
+          "ready": "Spremno",
+          "sent": "Poslato",
+          "failed": "Neuspelo"
+        }
+      },
+      "drawn": {
+        "name": "Poslednja slika"
+      },
+      "seen": {
+        "name": "Poslednja poseta"
+      },
+      "voltage": {
+        "name": "Napon baterije"
+      },
+      "signal": {
+        "name": "Wi-Fi signal"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Vodoravno",
+        "portrait": "Uspravno",
+        "landscape_flipped": "Vodoravno, naopako",
+        "portrait_flipped": "Uspravno, naopako"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Drugi ekran…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Crna, bela",
+        "bwr": "Crna, bela, crvena",
+        "bwy": "Crna, bela, žuta",
+        "bwry": "Crna, bela, crvena, žuta",
+        "colour6": "6 boja",
+        "colour7": "7 boja",
+        "grey4": "4 nijanse sive",
+        "grey16": "16 nijansi sive"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Preuzima je sa adrese (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, koji opslužuje Home Assistant",
+        "trmnl_cloud": "TRMNL, preko njegovog oblaka (vebhuk)",
+        "script": "Vaša skripta",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

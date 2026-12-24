@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet: Füge deine Displays auf der Seite der Integration hinzu.",
+      "reconfigure_successful": "Gespeichert."
+    },
+    "step": {
+      "user": {
+        "title": "Was die Displays zeigen",
+        "description": "Alles ist freiwillig und lässt sich später ändern. Die Displays kommen danach auf der Seite der Integration hinzu.",
+        "data": {
+          "weather": "Wetter",
+          "calendars": "Kalender",
+          "bins": "Müllabholungen",
+          "rooms": "Raumtemperaturen",
+          "openings": "Türen, Fenster und Lecks",
+          "things": "Weitere Entitäten",
+          "delay": "Offenes melden nach"
+        },
+        "data_description": {
+          "bins": "Kalender mit einem Termin je Abholung. Die Farbe einer Tonne ergibt sich aus ihrem Namen: gelb, Glas, Papier…",
+          "things": "Schlösser, Alarm, Geräte, Personen… mit ihrem Zustand angezeigt."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Wetter",
+          "calendars": "Kalender",
+          "bins": "Müllabholungen",
+          "rooms": "Raumtemperaturen",
+          "openings": "Türen, Fenster und Lecks",
+          "things": "Weitere Entitäten",
+          "delay": "Offenes melden nach"
+        },
+        "data_description": {
+          "bins": "Kalender mit einem Termin je Abholung. Die Farbe einer Tonne ergibt sich aus ihrem Namen: gelb, Glas, Papier…",
+          "things": "Schlösser, Alarm, Geräte, Personen… mit ihrem Zustand angezeigt."
+        },
+        "title": "Was die Displays zeigen",
+        "description": "Alles ist freiwillig und lässt sich später ändern. Die Displays kommen danach auf der Seite der Integration hinzu."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Display hinzufügen",
+        "reconfigure": "Display ändern"
+      },
+      "entry_type": "Display",
+      "step": {
+        "user": {
+          "title": "Das Display",
+          "data": {
+            "name": "Name",
+            "model": "Modell",
+            "orientation": "Ausrichtung",
+            "style": "Stil",
+            "minutes": "Höchstens ein neues Bild alle"
+          }
+        },
+        "reconfigure": {
+          "title": "Das Display",
+          "data": {
+            "name": "Name",
+            "model": "Modell",
+            "orientation": "Ausrichtung",
+            "style": "Stil",
+            "minutes": "Höchstens ein neues Bild alle"
+          }
+        },
+        "size": {
+          "title": "Ein anderes Display",
+          "data": {
+            "width": "Breite",
+            "height": "Höhe",
+            "inks": "Farben"
+          }
+        },
+        "way": {
+          "title": "Wie es sein Bild bekommt",
+          "data": {
+            "delivery": "Übertragung"
+          }
+        },
+        "target": {
+          "title": "Wohin das Bild geht",
+          "data": {
+            "device": "Gerät",
+            "frame": "Rahmen",
+            "script": "Skript",
+            "webhook": "Webhook-Adresse"
+          }
+        }
+      },
+      "error": {
+        "https": "Die Adresse muss mit https:// beginnen"
+      },
+      "abort": {
+        "reconfigure_successful": "Gespeichert."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Neu zeichnen"
+      },
+      "pair": {
+        "name": "Anderes Gerät koppeln"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Bildschirm"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Anzeige",
+        "state": {
+          "auto": "Automatisch",
+          "day": "Tag",
+          "weather": "Wetter",
+          "bins": "Müll",
+          "week": "Woche",
+          "home": "Haus"
+        }
+      },
+      "style": {
+        "name": "Stil",
+        "state": {
+          "landscape": "Landschaft",
+          "poster": "Plakat",
+          "gazette": "Zeitung"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Wartet",
+          "ready": "Bereit",
+          "sent": "Gesendet",
+          "failed": "Fehlgeschlagen"
+        }
+      },
+      "drawn": {
+        "name": "Letztes Bild"
+      },
+      "seen": {
+        "name": "Letzter Abruf"
+      },
+      "voltage": {
+        "name": "Batteriespannung"
+      },
+      "signal": {
+        "name": "WLAN-Signal"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Quer",
+        "portrait": "Hochkant",
+        "landscape_flipped": "Quer, auf dem Kopf",
+        "portrait_flipped": "Hochkant, auf dem Kopf"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Ein anderes Display…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Schwarz, Weiß",
+        "bwr": "Schwarz, Weiß, Rot",
+        "bwy": "Schwarz, Weiß, Gelb",
+        "bwry": "Schwarz, Weiß, Rot, Gelb",
+        "colour6": "6 Farben",
+        "colour7": "7 Farben",
+        "grey4": "4 Graustufen",
+        "grey16": "16 Graustufen"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Es holt es unter einer Adresse ab (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, von Home Assistant bedient",
+        "trmnl_cloud": "TRMNL, über dessen Cloud (Webhook)",
+        "script": "Dein eigenes Skript",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}
