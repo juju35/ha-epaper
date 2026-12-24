@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Jau iestatīts: pievienojiet ekrānus integrācijas lapā.",
+      "reconfigure_successful": "Saglabāts."
+    },
+    "step": {
+      "user": {
+        "title": "Ko rāda ekrāni",
+        "description": "Viss ir neobligāts un vēlāk maināms. Ekrānus pievieno pēc tam, integrācijas lapā.",
+        "data": {
+          "weather": "Laikapstākļi",
+          "calendars": "Kalendāri",
+          "bins": "Atkritumu izvešana",
+          "rooms": "Istabu temperatūra",
+          "openings": "Durvis, logi un noplūdes",
+          "things": "Citas entītijas",
+          "delay": "Ziņot par to, kas paliek atvērts pēc"
+        },
+        "data_description": {
+          "bins": "Kalendāri ar vienu notikumu katrai izvešanai. Tvertnes krāsa izriet no nosaukuma: dzeltena, stikls, papīrs…",
+          "things": "Slēdzenes, signalizācija, ierīces, cilvēki… rādīti ar to stāvokli."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Laikapstākļi",
+          "calendars": "Kalendāri",
+          "bins": "Atkritumu izvešana",
+          "rooms": "Istabu temperatūra",
+          "openings": "Durvis, logi un noplūdes",
+          "things": "Citas entītijas",
+          "delay": "Ziņot par to, kas paliek atvērts pēc"
+        },
+        "data_description": {
+          "bins": "Kalendāri ar vienu notikumu katrai izvešanai. Tvertnes krāsa izriet no nosaukuma: dzeltena, stikls, papīrs…",
+          "things": "Slēdzenes, signalizācija, ierīces, cilvēki… rādīti ar to stāvokli."
+        },
+        "title": "Ko rāda ekrāni",
+        "description": "Viss ir neobligāts un vēlāk maināms. Ekrānus pievieno pēc tam, integrācijas lapā."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Pievienot ekrānu",
+        "reconfigure": "Mainīt ekrānu"
+      },
+      "entry_type": "Ekrāns",
+      "step": {
+        "user": {
+          "title": "Ekrāns",
+          "data": {
+            "name": "Nosaukums",
+            "model": "Modelis",
+            "orientation": "Novietojums",
+            "style": "Stils",
+            "minutes": "Ne vairāk kā viens jauns attēls ik pēc"
+          }
+        },
+        "reconfigure": {
+          "title": "Ekrāns",
+          "data": {
+            "name": "Nosaukums",
+            "model": "Modelis",
+            "orientation": "Novietojums",
+            "style": "Stils",
+            "minutes": "Ne vairāk kā viens jauns attēls ik pēc"
+          }
+        },
+        "size": {
+          "title": "Cits ekrāns",
+          "data": {
+            "width": "Platums",
+            "height": "Augstums",
+            "inks": "Krāsas"
+          }
+        },
+        "way": {
+          "title": "Kā tas saņem attēlu",
+          "data": {
+            "delivery": "Piegāde"
+          }
+        },
+        "target": {
+          "title": "Kurp nonāk attēls",
+          "data": {
+            "device": "Ierīce",
+            "frame": "Rāmis",
+            "script": "Skripts",
+            "webhook": "Webhook adrese"
+          }
+        }
+      },
+      "error": {
+        "https": "Adresei jāsākas ar https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Saglabāts."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Zīmēt vēlreiz"
+      },
+      "pair": {
+        "name": "Savienot citu ierīci"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Ekrāns"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Rādāms",
+        "state": {
+          "auto": "Automātiski",
+          "day": "Diena",
+          "weather": "Laikapstākļi",
+          "bins": "Atkritumi",
+          "week": "Nedēļa",
+          "home": "Māja"
+        }
+      },
+      "style": {
+        "name": "Stils",
+        "state": {
+          "landscape": "Ainava",
+          "poster": "Plakāts",
+          "gazette": "Avīze"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Statuss",
+        "state": {
+          "waiting": "Gaida",
+          "ready": "Gatavs",
+          "sent": "Nosūtīts",
+          "failed": "Neizdevās"
+        }
+      },
+      "drawn": {
+        "name": "Pēdējais attēls"
+      },
+      "seen": {
+        "name": "Pēdējais apmeklējums"
+      },
+      "voltage": {
+        "name": "Baterijas spriegums"
+      },
+      "signal": {
+        "name": "Wi-Fi signāls"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Horizontāli",
+        "portrait": "Vertikāli",
+        "landscape_flipped": "Horizontāli, apgriezts",
+        "portrait_flipped": "Vertikāli, apgriezts"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Cits ekrāns…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Melns, balts",
+        "bwr": "Melns, balts, sarkans",
+        "bwy": "Melns, balts, dzeltens",
+        "bwry": "Melns, balts, sarkans, dzeltens",
+        "colour6": "6 krāsas",
+        "colour7": "7 krāsas",
+        "grey4": "4 pelēkie toņi",
+        "grey16": "16 pelēkie toņi"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Tas to nolasa no adreses (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, ko apkalpo Home Assistant",
+        "trmnl_cloud": "TRMNL, caur tā mākoni (webhook)",
+        "script": "Jūsu skripts",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Již nastaveno: displeje přidejte na stránce integrace.",
+      "reconfigure_successful": "Uloženo."
+    },
+    "step": {
+      "user": {
+        "title": "Co displeje ukazují",
+        "description": "Vše je volitelné a dá se později změnit. Displeje se přidávají potom, na stránce integrace.",
+        "data": {
+          "weather": "Počasí",
+          "calendars": "Kalendáře",
+          "bins": "Svoz odpadu",
+          "rooms": "Teploty v pokojích",
+          "openings": "Dveře, okna a úniky",
+          "things": "Další entity",
+          "delay": "Hlásit, co zůstane otevřené po"
+        },
+        "data_description": {
+          "bins": "Kalendáře s jednou událostí na svoz. Barva popelnice vychází z názvu: žlutá, sklo, papír…",
+          "things": "Zámky, alarm, spotřebiče, osoby… zobrazené se svým stavem."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Počasí",
+          "calendars": "Kalendáře",
+          "bins": "Svoz odpadu",
+          "rooms": "Teploty v pokojích",
+          "openings": "Dveře, okna a úniky",
+          "things": "Další entity",
+          "delay": "Hlásit, co zůstane otevřené po"
+        },
+        "data_description": {
+          "bins": "Kalendáře s jednou událostí na svoz. Barva popelnice vychází z názvu: žlutá, sklo, papír…",
+          "things": "Zámky, alarm, spotřebiče, osoby… zobrazené se svým stavem."
+        },
+        "title": "Co displeje ukazují",
+        "description": "Vše je volitelné a dá se později změnit. Displeje se přidávají potom, na stránce integrace."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Přidat displej",
+        "reconfigure": "Změnit displej"
+      },
+      "entry_type": "Displej",
+      "step": {
+        "user": {
+          "title": "Displej",
+          "data": {
+            "name": "Název",
+            "model": "Model",
+            "orientation": "Orientace",
+            "style": "Styl",
+            "minutes": "Nejvýše jeden nový obrázek každých"
+          }
+        },
+        "reconfigure": {
+          "title": "Displej",
+          "data": {
+            "name": "Název",
+            "model": "Model",
+            "orientation": "Orientace",
+            "style": "Styl",
+            "minutes": "Nejvýše jeden nový obrázek každých"
+          }
+        },
+        "size": {
+          "title": "Jiný displej",
+          "data": {
+            "width": "Šířka",
+            "height": "Výška",
+            "inks": "Barvy"
+          }
+        },
+        "way": {
+          "title": "Jak dostane svůj obrázek",
+          "data": {
+            "delivery": "Doručení"
+          }
+        },
+        "target": {
+          "title": "Kam obrázek jde",
+          "data": {
+            "device": "Zařízení",
+            "frame": "Rám",
+            "script": "Skript",
+            "webhook": "Adresa webhooku"
+          }
+        }
+      },
+      "error": {
+        "https": "Adresa musí začínat https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Uloženo."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Překreslit"
+      },
+      "pair": {
+        "name": "Spárovat jiné zařízení"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Obrazovka"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Zobrazeno",
+        "state": {
+          "auto": "Automaticky",
+          "day": "Den",
+          "weather": "Počasí",
+          "bins": "Odpad",
+          "week": "Týden",
+          "home": "Dům"
+        }
+      },
+      "style": {
+        "name": "Styl",
+        "state": {
+          "landscape": "Krajina",
+          "poster": "Plakát",
+          "gazette": "Noviny"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stav",
+        "state": {
+          "waiting": "Čeká",
+          "ready": "Připraveno",
+          "sent": "Odesláno",
+          "failed": "Selhalo"
+        }
+      },
+      "drawn": {
+        "name": "Poslední obrázek"
+      },
+      "seen": {
+        "name": "Poslední návštěva"
+      },
+      "voltage": {
+        "name": "Napětí baterie"
+      },
+      "signal": {
+        "name": "Signál Wi-Fi"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Na šířku",
+        "portrait": "Na výšku",
+        "landscape_flipped": "Na šířku, vzhůru nohama",
+        "portrait_flipped": "Na výšku, vzhůru nohama"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Jiný displej…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Černá, bílá",
+        "bwr": "Černá, bílá, červená",
+        "bwy": "Černá, bílá, žlutá",
+        "bwry": "Černá, bílá, červená, žlutá",
+        "colour6": "6 barev",
+        "colour7": "7 barev",
+        "grey4": "4 odstíny šedé",
+        "grey16": "16 odstínů šedé"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Načte si ho z adresy (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, obsluhovaný Home Assistantem",
+        "trmnl_cloud": "TRMNL, přes jeho cloud (webhook)",
+        "script": "Vlastní skript",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

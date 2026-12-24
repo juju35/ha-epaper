@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Allerede sat op: tilføj dine skærme på integrationens side.",
+      "reconfigure_successful": "Gemt."
+    },
+    "step": {
+      "user": {
+        "title": "Hvad skærmene fortæller",
+        "description": "Alt er valgfrit og kan ændres senere. Skærmene tilføjes bagefter på integrationens side.",
+        "data": {
+          "weather": "Vejr",
+          "calendars": "Kalendere",
+          "bins": "Affaldsafhentning",
+          "rooms": "Rumtemperaturer",
+          "openings": "Døre, vinduer og lækager",
+          "things": "Andre entiteter",
+          "delay": "Meld det, der stadig er åbent efter"
+        },
+        "data_description": {
+          "bins": "Kalendere med én begivenhed pr. afhentning. Spandens farve kommer fra navnet: gul, glas, papir…",
+          "things": "Låse, alarm, apparater, personer… vist med deres tilstand."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Vejr",
+          "calendars": "Kalendere",
+          "bins": "Affaldsafhentning",
+          "rooms": "Rumtemperaturer",
+          "openings": "Døre, vinduer og lækager",
+          "things": "Andre entiteter",
+          "delay": "Meld det, der stadig er åbent efter"
+        },
+        "data_description": {
+          "bins": "Kalendere med én begivenhed pr. afhentning. Spandens farve kommer fra navnet: gul, glas, papir…",
+          "things": "Låse, alarm, apparater, personer… vist med deres tilstand."
+        },
+        "title": "Hvad skærmene fortæller",
+        "description": "Alt er valgfrit og kan ændres senere. Skærmene tilføjes bagefter på integrationens side."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Tilføj en skærm",
+        "reconfigure": "Ret skærmen"
+      },
+      "entry_type": "Skærm",
+      "step": {
+        "user": {
+          "title": "Skærmen",
+          "data": {
+            "name": "Navn",
+            "model": "Model",
+            "orientation": "Retning",
+            "style": "Stil",
+            "minutes": "Højst ét nyt billede hver"
+          }
+        },
+        "reconfigure": {
+          "title": "Skærmen",
+          "data": {
+            "name": "Navn",
+            "model": "Model",
+            "orientation": "Retning",
+            "style": "Stil",
+            "minutes": "Højst ét nyt billede hver"
+          }
+        },
+        "size": {
+          "title": "En anden skærm",
+          "data": {
+            "width": "Bredde",
+            "height": "Højde",
+            "inks": "Farver"
+          }
+        },
+        "way": {
+          "title": "Sådan får den sit billede",
+          "data": {
+            "delivery": "Levering"
+          }
+        },
+        "target": {
+          "title": "Hvor billedet sendes hen",
+          "data": {
+            "device": "Enhed",
+            "frame": "Ramme",
+            "script": "Script",
+            "webhook": "Webhook-adresse"
+          }
+        }
+      },
+      "error": {
+        "https": "Adressen skal begynde med https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Gemt."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Tegn igen"
+      },
+      "pair": {
+        "name": "Par en anden enhed"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Skærm"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Vises",
+        "state": {
+          "auto": "Automatisk",
+          "day": "Dag",
+          "weather": "Vejr",
+          "bins": "Affald",
+          "week": "Uge",
+          "home": "Hus"
+        }
+      },
+      "style": {
+        "name": "Stil",
+        "state": {
+          "landscape": "Landskab",
+          "poster": "Plakat",
+          "gazette": "Avis"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Venter",
+          "ready": "Klar",
+          "sent": "Sendt",
+          "failed": "Mislykkedes"
+        }
+      },
+      "drawn": {
+        "name": "Seneste billede"
+      },
+      "seen": {
+        "name": "Seneste besøg"
+      },
+      "voltage": {
+        "name": "Batterispænding"
+      },
+      "signal": {
+        "name": "Wi-Fi-signal"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Vandret",
+        "portrait": "Lodret",
+        "landscape_flipped": "Vandret, på hovedet",
+        "portrait_flipped": "Lodret, på hovedet"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "En anden skærm…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Sort, hvid",
+        "bwr": "Sort, hvid, rød",
+        "bwy": "Sort, hvid, gul",
+        "bwry": "Sort, hvid, rød, gul",
+        "colour6": "6 farver",
+        "colour7": "7 farver",
+        "grey4": "4 gråtoner",
+        "grey16": "16 gråtoner"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Den henter det på en adresse (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, betjent af Home Assistant",
+        "trmnl_cloud": "TRMNL, via dens sky (webhook)",
+        "script": "Dit eget script",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

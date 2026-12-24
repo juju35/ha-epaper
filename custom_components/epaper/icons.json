@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "button": { "redraw": { "default": "mdi:refresh" }, "pair": { "default": "mdi:link-variant-off" } },
+    "image": { "screen": { "default": "mdi:image-frame" } },
+    "select": { "shown": { "default": "mdi:view-dashboard-outline" }, "style": { "default": "mdi:palette-outline" } },
+    "sensor": {
+      "status": { "default": "mdi:truck-check-outline", "state": { "failed": "mdi:alert-circle-outline", "waiting": "mdi:clock-outline" } },
+      "drawn": { "default": "mdi:clock-edit-outline" },
+      "seen": { "default": "mdi:lan-connect" }
+    }
+  }
+}

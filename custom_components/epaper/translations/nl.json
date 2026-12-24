@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Al ingesteld: voeg je schermen toe op de pagina ervan.",
+      "reconfigure_successful": "Opgeslagen."
+    },
+    "step": {
+      "user": {
+        "title": "Wat de schermen vertellen",
+        "description": "Alles is optioneel en later te wijzigen. De schermen voeg je daarna toe, op de pagina van de integratie.",
+        "data": {
+          "weather": "Weer",
+          "calendars": "Agenda's",
+          "bins": "Afvalophaling",
+          "rooms": "Kamertemperaturen",
+          "openings": "Deuren, ramen en lekken",
+          "things": "Andere entiteiten",
+          "delay": "Melden wat open blijft na"
+        },
+        "data_description": {
+          "bins": "Agenda's met één afspraak per ophaling. De kleur van een bak komt uit de naam: geel, glas, papier…",
+          "things": "Sloten, alarm, apparaten, personen… getoond met hun status."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Weer",
+          "calendars": "Agenda's",
+          "bins": "Afvalophaling",
+          "rooms": "Kamertemperaturen",
+          "openings": "Deuren, ramen en lekken",
+          "things": "Andere entiteiten",
+          "delay": "Melden wat open blijft na"
+        },
+        "data_description": {
+          "bins": "Agenda's met één afspraak per ophaling. De kleur van een bak komt uit de naam: geel, glas, papier…",
+          "things": "Sloten, alarm, apparaten, personen… getoond met hun status."
+        },
+        "title": "Wat de schermen vertellen",
+        "description": "Alles is optioneel en later te wijzigen. De schermen voeg je daarna toe, op de pagina van de integratie."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Scherm toevoegen",
+        "reconfigure": "Scherm wijzigen"
+      },
+      "entry_type": "Scherm",
+      "step": {
+        "user": {
+          "title": "Het scherm",
+          "data": {
+            "name": "Naam",
+            "model": "Model",
+            "orientation": "Stand",
+            "style": "Stijl",
+            "minutes": "Hooguit één nieuw beeld per"
+          }
+        },
+        "reconfigure": {
+          "title": "Het scherm",
+          "data": {
+            "name": "Naam",
+            "model": "Model",
+            "orientation": "Stand",
+            "style": "Stijl",
+            "minutes": "Hooguit één nieuw beeld per"
+          }
+        },
+        "size": {
+          "title": "Een ander scherm",
+          "data": {
+            "width": "Breedte",
+            "height": "Hoogte",
+            "inks": "Inkten"
+          }
+        },
+        "way": {
+          "title": "Hoe het zijn beeld krijgt",
+          "data": {
+            "delivery": "Bezorging"
+          }
+        },
+        "target": {
+          "title": "Waar het beeld heen gaat",
+          "data": {
+            "device": "Apparaat",
+            "frame": "Lijst",
+            "script": "Script",
+            "webhook": "Webhookadres"
+          }
+        }
+      },
+      "error": {
+        "https": "Het adres moet beginnen met https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Opgeslagen."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Opnieuw tekenen"
+      },
+      "pair": {
+        "name": "Ander apparaat koppelen"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Scherm"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Weergave",
+        "state": {
+          "auto": "Automatisch",
+          "day": "Dag",
+          "weather": "Weer",
+          "bins": "Afval",
+          "week": "Week",
+          "home": "Huis"
+        }
+      },
+      "style": {
+        "name": "Stijl",
+        "state": {
+          "landscape": "Landschap",
+          "poster": "Poster",
+          "gazette": "Krant"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Wacht",
+          "ready": "Klaar",
+          "sent": "Verzonden",
+          "failed": "Mislukt"
+        }
+      },
+      "drawn": {
+        "name": "Laatste beeld"
+      },
+      "seen": {
+        "name": "Laatste bezoek"
+      },
+      "voltage": {
+        "name": "Accuspanning"
+      },
+      "signal": {
+        "name": "Wifi-signaal"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Liggend",
+        "portrait": "Staand",
+        "landscape_flipped": "Liggend, ondersteboven",
+        "portrait_flipped": "Staand, ondersteboven"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Een ander scherm…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Zwart, wit",
+        "bwr": "Zwart, wit, rood",
+        "bwy": "Zwart, wit, geel",
+        "bwry": "Zwart, wit, rood, geel",
+        "colour6": "6 kleuren",
+        "colour7": "7 kleuren",
+        "grey4": "4 grijstinten",
+        "grey16": "16 grijstinten"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "Het haalt het op bij een adres (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, bediend door Home Assistant",
+        "trmnl_cloud": "TRMNL, via zijn cloud (webhook)",
+        "script": "Je eigen script",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

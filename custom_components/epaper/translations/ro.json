@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Deja configurat: adăugați ecranele pe pagina integrării.",
+      "reconfigure_successful": "Salvat."
+    },
+    "step": {
+      "user": {
+        "title": "Ce arată ecranele",
+        "description": "Totul este opțional și se poate schimba mai târziu. Ecranele se adaugă apoi, pe pagina integrării.",
+        "data": {
+          "weather": "Vremea",
+          "calendars": "Calendare",
+          "bins": "Colectarea gunoiului",
+          "rooms": "Temperaturile camerelor",
+          "openings": "Uși, ferestre și scurgeri",
+          "things": "Alte entități",
+          "delay": "Semnalează ce rămâne deschis după"
+        },
+        "data_description": {
+          "bins": "Calendare cu un eveniment pentru fiecare colectare. Culoarea pubelei vine din numele ei: galben, sticlă, hârtie…",
+          "things": "Încuietori, alarmă, aparate, persoane… afișate cu starea lor."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Vremea",
+          "calendars": "Calendare",
+          "bins": "Colectarea gunoiului",
+          "rooms": "Temperaturile camerelor",
+          "openings": "Uși, ferestre și scurgeri",
+          "things": "Alte entități",
+          "delay": "Semnalează ce rămâne deschis după"
+        },
+        "data_description": {
+          "bins": "Calendare cu un eveniment pentru fiecare colectare. Culoarea pubelei vine din numele ei: galben, sticlă, hârtie…",
+          "things": "Încuietori, alarmă, aparate, persoane… afișate cu starea lor."
+        },
+        "title": "Ce arată ecranele",
+        "description": "Totul este opțional și se poate schimba mai târziu. Ecranele se adaugă apoi, pe pagina integrării."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Adaugă un ecran",
+        "reconfigure": "Modifică ecranul"
+      },
+      "entry_type": "Ecran",
+      "step": {
+        "user": {
+          "title": "Ecranul",
+          "data": {
+            "name": "Nume",
+            "model": "Model",
+            "orientation": "Orientare",
+            "style": "Stil",
+            "minutes": "Cel mult o imagine nouă la fiecare"
+          }
+        },
+        "reconfigure": {
+          "title": "Ecranul",
+          "data": {
+            "name": "Nume",
+            "model": "Model",
+            "orientation": "Orientare",
+            "style": "Stil",
+            "minutes": "Cel mult o imagine nouă la fiecare"
+          }
+        },
+        "size": {
+          "title": "Alt ecran",
+          "data": {
+            "width": "Lățime",
+            "height": "Înălțime",
+            "inks": "Cerneluri"
+          }
+        },
+        "way": {
+          "title": "Cum își primește imaginea",
+          "data": {
+            "delivery": "Livrare"
+          }
+        },
+        "target": {
+          "title": "Unde ajunge imaginea",
+          "data": {
+            "device": "Dispozitiv",
+            "frame": "Ramă",
+            "script": "Script",
+            "webhook": "Adresa webhook"
+          }
+        }
+      },
+      "error": {
+        "https": "Adresa trebuie să înceapă cu https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Salvat."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Redesenează"
+      },
+      "pair": {
+        "name": "Asociază alt dispozitiv"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Ecran"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Afișat",
+        "state": {
+          "auto": "Automat",
+          "day": "Ziua",
+          "weather": "Vremea",
+          "bins": "Gunoi",
+          "week": "Săptămâna",
+          "home": "Casa"
+        }
+      },
+      "style": {
+        "name": "Stil",
+        "state": {
+          "landscape": "Peisaj",
+          "poster": "Afiș",
+          "gazette": "Ziar"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stare",
+        "state": {
+          "waiting": "În așteptare",
+          "ready": "Pregătit",
+          "sent": "Trimis",
+          "failed": "Eșuat"
+        }
+      },
+      "drawn": {
+        "name": "Ultima imagine"
+      },
+      "seen": {
+        "name": "Ultima vizită"
+      },
+      "voltage": {
+        "name": "Tensiunea bateriei"
+      },
+      "signal": {
+        "name": "Semnal Wi-Fi"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Orizontal",
+        "portrait": "Vertical",
+        "landscape_flipped": "Orizontal, întors",
+        "portrait_flipped": "Vertical, întors"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Alt ecran…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Negru, alb",
+        "bwr": "Negru, alb, roșu",
+        "bwy": "Negru, alb, galben",
+        "bwry": "Negru, alb, roșu, galben",
+        "colour6": "6 culori",
+        "colour7": "7 culori",
+        "grey4": "4 tonuri de gri",
+        "grey16": "16 tonuri de gri"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "O citește de la o adresă (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, servit de Home Assistant",
+        "trmnl_cloud": "TRMNL, prin cloudul său (webhook)",
+        "script": "Scriptul propriu",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Already set up: add your displays on its page.",
+      "reconfigure_successful": "Saved."
+    },
+    "step": {
+      "user": {
+        "title": "What the screens tell",
+        "description": "Everything is optional and can be changed later. The displays are added next, on the page of the integration.",
+        "data": {
+          "weather": "Weather",
+          "calendars": "Calendars",
+          "bins": "Bin collections",
+          "rooms": "Room temperatures",
+          "openings": "Doors, windows and leaks",
+          "things": "Other entities",
+          "delay": "Report what stays open after"
+        },
+        "data_description": {
+          "bins": "Calendars with one event per collection. The colour of a bin comes from its name: yellow, glass, paper…",
+          "things": "Locks, alarm, appliances, people… shown with their state."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "weather": "Weather",
+          "calendars": "Calendars",
+          "bins": "Bin collections",
+          "rooms": "Room temperatures",
+          "openings": "Doors, windows and leaks",
+          "things": "Other entities",
+          "delay": "Report what stays open after"
+        },
+        "data_description": {
+          "bins": "Calendars with one event per collection. The colour of a bin comes from its name: yellow, glass, paper…",
+          "things": "Locks, alarm, appliances, people… shown with their state."
+        },
+        "title": "What the screens tell",
+        "description": "Everything is optional and can be changed later. The displays are added next, on the page of the integration."
+      }
+    }
+  },
+  "config_subentries": {
+    "display": {
+      "initiate_flow": {
+        "user": "Add a display",
+        "reconfigure": "Change the display"
+      },
+      "entry_type": "Display",
+      "step": {
+        "user": {
+          "title": "The panel",
+          "data": {
+            "name": "Name",
+            "model": "Model",
+            "orientation": "Orientation",
+            "style": "Style",
+            "minutes": "At most one new picture every"
+          }
+        },
+        "reconfigure": {
+          "title": "The panel",
+          "data": {
+            "name": "Name",
+            "model": "Model",
+            "orientation": "Orientation",
+            "style": "Style",
+            "minutes": "At most one new picture every"
+          }
+        },
+        "size": {
+          "title": "Another panel",
+          "data": {
+            "width": "Width",
+            "height": "Height",
+            "inks": "Inks"
+          }
+        },
+        "way": {
+          "title": "How it gets its picture",
+          "data": {
+            "delivery": "Delivery"
+          }
+        },
+        "target": {
+          "title": "Where the picture goes",
+          "data": {
+            "device": "Device",
+            "frame": "Frame",
+            "script": "Script",
+            "webhook": "Webhook address"
+          }
+        }
+      },
+      "error": {
+        "https": "The address must begin with https://"
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "redraw": {
+        "name": "Redraw"
+      },
+      "pair": {
+        "name": "Pair another device"
+      }
+    },
+    "image": {
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "select": {
+      "shown": {
+        "name": "Shown",
+        "state": {
+          "auto": "Automatic",
+          "day": "Day",
+          "weather": "Weather",
+          "bins": "Bins",
+          "week": "Week",
+          "home": "House"
+        }
+      },
+      "style": {
+        "name": "Style",
+        "state": {
+          "landscape": "Landscape",
+          "poster": "Poster",
+          "gazette": "Newspaper"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Waiting",
+          "ready": "Ready",
+          "sent": "Sent",
+          "failed": "Failed"
+        }
+      },
+      "drawn": {
+        "name": "Last picture"
+      },
+      "seen": {
+        "name": "Last visit"
+      },
+      "voltage": {
+        "name": "Battery voltage"
+      },
+      "signal": {
+        "name": "Wi-Fi signal"
+      }
+    }
+  },
+  "selector": {
+    "orientation": {
+      "options": {
+        "landscape": "Horizontal",
+        "portrait": "Vertical",
+        "landscape_flipped": "Horizontal, upside down",
+        "portrait_flipped": "Vertical, upside down"
+      }
+    },
+    "model": {
+      "options": {
+        "custom": "Another panel…"
+      }
+    },
+    "inks": {
+      "options": {
+        "bw": "Black, white",
+        "bwr": "Black, white, red",
+        "bwy": "Black, white, yellow",
+        "bwry": "Black, white, red, yellow",
+        "colour6": "6 colours",
+        "colour7": "7 colours",
+        "grey4": "4 greys",
+        "grey16": "16 greys"
+      }
+    },
+    "delivery": {
+      "options": {
+        "url": "It fetches it at an address (ESPHome, Kindle, Inkplate…)",
+        "trmnl": "TRMNL, served by Home Assistant",
+        "trmnl_cloud": "TRMNL, through its cloud (webhook)",
+        "script": "Your own script",
+        "opendisplay": "OpenDisplay",
+        "open_epaper_link": "OpenEPaperLink",
+        "gicisky": "Gicisky",
+        "fraimic": "Fraimic"
+      }
+    }
+  }
+}
