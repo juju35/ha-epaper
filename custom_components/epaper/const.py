@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "epaper"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 SUBENTRY: Final = "display"
 
 # What is followed (the entry).
