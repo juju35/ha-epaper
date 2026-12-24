@@ -43,6 +43,7 @@ class PairButton(DisplayEntity, ButtonEntity):
     async def async_press(self) -> None:
         """Forget the device."""
         self.display.memory.mac = self.display.memory.key = ""
+        self.display.memory.paired = False
         self.display.seen = self.display.voltage = self.display.signal = None
         await self.coordinator.async_save()
         self.display.tell()

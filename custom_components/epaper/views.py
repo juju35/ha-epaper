@@ -7,11 +7,14 @@ import logging
 import re
 import secrets
 from http import HTTPStatus
+from ipaddress import ip_address
 from typing import Any, ClassVar
 
 from aiohttp import web
 from homeassistant.components.http import HomeAssistantView
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.network import is_cloud_connection
+from homeassistant.util.network import is_local
 
 from .const import DOMAIN
 from .coordinator import EpaperCoordinator
@@ -32,6 +35,14 @@ def _displays(hass: HomeAssistant) -> list[tuple[EpaperCoordinator, Display]]:
         for entry in hass.config_entries.async_loaded_entries(DOMAIN)
         for display in entry.runtime_data.displays.values()
     ]
+
+
+def _at_home(request: web.Request) -> bool:
+    """Whether a request comes from the network of the house."""
+    try:
+        return is_local(ip_address(request.remote or "")) and not is_cloud_connection(request.app["hass"])
+    except ValueError:
+        return False
 
 
 def _number(value: str | None) -> float | None:
@@ -105,7 +116,7 @@ class TrmnlSetupView(_TrmnlView):
 
     async def get(self, request: web.Request) -> web.Response:
         """Give its key to a device."""
-        mac = self._mac(request)
+        mac = self._mac(request) if _at_home(request) else ""
         ours = [
             (coordinator, display)
             for coordinator, display in _displays(request.app["hass"])
@@ -114,7 +125,8 @@ class TrmnlSetupView(_TrmnlView):
         found = next((pair for pair in ours if mac and pair[1].memory.mac == mac), None) or next(
             (pair for pair in ours if mac and not pair[1].memory.mac), None
         )
-        if not found:
+        # A MAC address is no secret: once the device has used its key, the key is not told again.
+        if not found or (found[1].memory.mac == mac and found[1].memory.paired):
             return self.json(
                 {
                     "status": 404,
@@ -128,6 +140,7 @@ class TrmnlSetupView(_TrmnlView):
         if display.memory.mac != mac:
             display.memory.mac = mac
             display.memory.key = secrets.token_urlsafe(24)
+            display.memory.paired = False
             await coordinator.async_save()
         display.met()
         display.tell()
@@ -161,6 +174,9 @@ class TrmnlDisplayView(_TrmnlView):
         if not found or not found[1].drawn:
             return self.json({"status": 202, "image_url": None, "filename": None, "refresh_rate": 60, **base})
         coordinator, display = found
+        if not display.memory.paired:
+            display.memory.paired = True
+            await coordinator.async_save()
         await coordinator.async_show(display)
         display.met()
         if (voltage := _number(request.headers.get("Battery-Voltage"))) and 0 < voltage < 10:

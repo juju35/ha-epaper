@@ -7,14 +7,17 @@ import json
 from datetime import timedelta
 from io import BytesIO
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 from homeassistant.components.media_source import async_resolve_media
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
 from PIL import Image
+from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.epaper.const import DOMAIN, SUBENTRY
 from custom_components.epaper.diagnostics import async_get_config_entry_diagnostics
@@ -98,6 +101,37 @@ async def test_drawn_only_when_it_tells_something_new(house: HomeAssistant, free
     assert only(entry).drawn is second
 
 
+async def test_reads_the_house_by_itself(house: HomeAssistant, freezer: Any) -> None:
+    """Nothing followed changes: the clock is enough."""
+    entry = await start(house)
+    before = entry.runtime_data.data.now
+    freezer.tick(timedelta(minutes=16))
+    async_fire_time_changed(house)
+    await house.async_block_till_done(wait_background_tasks=True)
+    assert entry.runtime_data.data.now > before
+
+
+async def test_what_is_away_keeps_what_it_told(house: HomeAssistant, freezer: Any) -> None:
+    """Forecasts and events outlive a short absence, and are asked again soon."""
+    house.states.async_set("calendar.bins", "unavailable")
+    entry = await start(house)
+    assert not entry.runtime_data.data.bins
+    house.states.async_set("calendar.bins", "off")
+    freezer.tick(timedelta(minutes=6))
+    await entry.runtime_data.async_refresh()
+    first = entry.runtime_data.data
+    assert len(first.bins) == 2
+    for entity_id in ("weather.home", "calendar.family", "calendar.bins"):
+        house.states.async_set(entity_id, "unavailable")
+    freezer.tick(timedelta(hours=3))
+    await entry.runtime_data.async_refresh()
+    model = entry.runtime_data.data
+    assert (model.events, model.bins, model.days) == (first.events, first.bins, first.days)
+    # The hours that are over are not told.
+    assert model.hours
+    assert len(model.hours) < len(first.hours)
+
+
 async def test_entities(house: HomeAssistant, hass_client: Any) -> None:
     """The choices are kept, and the image is the screen."""
     entry = await start(house)
@@ -152,7 +186,7 @@ async def test_trmnl(house: HomeAssistant, hass_client_no_auth: Any, freezer: An
     assert (await (await client.get(f"{base}/setup", headers={"ID": "nonsense"})).json())["status"] == 404
     answer = await (await client.get(f"{base}/setup", headers={"ID": MAC.lower(), "Model": "og"})).json()
     assert (answer["status"], bool(answer["api_key"])) == (200, True)
-    # The device keeps its key; another one finds no place left.
+    # Until the device uses its key, it can ask for it again; another one finds no place left.
     assert (await (await client.get(f"{base}/setup/", headers={"ID": MAC})).json())["api_key"] == answer["api_key"]
     assert (await (await client.get(f"{base}/setup", headers={"ID": "A8:03:2A:11:22:44"})).json())["status"] == 404
     assert (await (await client.get(f"{base}/display", headers={"ID": MAC, "Access-Token": "wrong"})).json())[
@@ -173,6 +207,9 @@ async def test_trmnl(house: HomeAssistant, hass_client_no_auth: Any, freezer: An
         False,
     )
     assert len(told["filename"]) <= 31
+    # Its key is used: whoever knows the MAC address does not get it.
+    again = await (await client.get(f"{base}/setup", headers={"ID": MAC})).json()
+    assert (again["status"], again["api_key"]) == (404, None)
     picture = await client.get(told["image_url"].split("/", 3)[3].join(["/", ""]))
     body = await picture.read()
     assert picture.headers["Content-Type"] == "image/png"
@@ -184,6 +221,32 @@ async def test_trmnl(house: HomeAssistant, hass_client_no_auth: Any, freezer: An
     freezer.move_to(NOW.replace(hour=23, minute=55))
     assert (await (await client.get(f"{base}/display", headers=headers)).json())["refresh_rate"] == 360
     assert (await client.post(f"{base}/log", headers=headers, json={"logs": [{"message": "x"}]})).status == 204
+
+
+async def test_trmnl_is_set_up_at_home(house: HomeAssistant, hass_client_no_auth: Any) -> None:
+    """The key is not given to the internet, and is given again once the display is freed."""
+    entry = await start(house, display(model="trmnl_og", delivery="trmnl"))
+    shown = only(entry)
+    client = await hass_client_no_auth()
+    address = "/api/epaper/trmnl/api/setup"
+    for away in (
+        patch("custom_components.epaper.views.is_cloud_connection", return_value=True),
+        patch("custom_components.epaper.views.is_local", return_value=False),
+    ):
+        with away:
+            assert (await (await client.get(address, headers={"ID": MAC})).json())["status"] == 404
+    assert not shown.memory.mac
+    shown.memory.mac, shown.memory.key, shown.memory.paired = MAC, "old", True
+    registry = er.async_get(house)
+    button = registry.async_get_entity_id("button", DOMAIN, f"{shown.id}_pair")
+    registry.async_update_entity(button, disabled_by=None)
+    await entry.runtime_data.async_save()
+    assert await house.config_entries.async_reload(entry.entry_id)
+    assert only(entry).memory.paired
+    await house.services.async_call("button", "press", {"entity_id": button}, blocking=True)
+    answer = await (await client.get(address, headers={"ID": MAC})).json()
+    assert answer["status"] == 200
+    assert answer["api_key"] not in (None, "old")
 
 
 async def test_trmnl_x_picture_is_small_enough(house: HomeAssistant) -> None:
