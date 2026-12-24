@@ -115,7 +115,7 @@ Or manually:
 
 3. The TRMNL introduces itself and takes the first display that waits for one. The voltage of its battery, its signal and its last visit become sensors.
 
-To replace the device, enable and press **Pair another device**, then set the new one up. Add one display per TRMNL.
+To replace the device, or to set the same one up again after a reset, enable and press **Pair another device**, then set it up. Add one display per TRMNL.
 
 With the TRMNL cloud, choose the delivery *TRMNL, through its cloud* and paste the address of a *Webhook Image* plugin. TRMNL takes 12 pictures an hour.
 
@@ -215,7 +215,7 @@ To see a display in a dashboard, use a [picture entity card](https://www.home-as
 ### Privacy
 
 - An e-paper display cannot sign in: whoever has the address of a picture sees it, without an account. Keep it at home, and do not share it.
-- A TRMNL is known by its MAC address and the key it was given. That is all its protocol offers: do not open it to the internet.
+- A TRMNL is known by its MAC address and the key it was given. The key is given once, to a device on your own network, and never again once it has been used. That is all its protocol offers: do not open it to the internet.
 - The screens show your calendars to whoever passes by. Choose what is followed accordingly.
 - The diagnostics hold no name, event, address or entity id.
 

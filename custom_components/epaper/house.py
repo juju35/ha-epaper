@@ -29,6 +29,7 @@ from .const import (
     CONF_WEATHER,
     DEFAULT_DELAY,
     FORECAST,
+    UPDATE,
 )
 from .draw.model import ICONS, Alert, Bin, Day, Event, Hour, Model, Room, Thing
 
@@ -115,6 +116,9 @@ class House:
         self.hass = hass
         self.settings = settings
         self._read_at: datetime | None = None
+        self._again: timedelta = FORECAST
+        # What each entity answered last: a calendar that is away for a moment does not empty the screens.
+        self._kept: dict[tuple[str, str], list[dict[str, Any]]] = {}
         self._hours: tuple[Hour, ...] = ()
         self._days: tuple[Day, ...] = ()
         self._events: tuple[Event, ...] = ()
@@ -137,9 +141,10 @@ class House:
     async def async_read(self, *, force: bool = False) -> Model:
         """Everything the screens can tell now."""
         now = dt_util.now()
-        if force or self._read_at is None or now - self._read_at >= FORECAST or now.date() != self._read_at.date():
+        if force or self._read_at is None or now - self._read_at >= self._again or now.date() != self._read_at.date():
             self._read_at = now
-            await self._async_forecasts()
+            self._again = FORECAST
+            await self._async_forecasts(now)
             start = dt_util.start_of_local_day(now)
             self._events = tuple(await self._async_events(self.settings.get(CONF_CALENDARS, []), start, start + AHEAD))
             found = await self._async_events(self.settings.get(CONF_BINS, []), start, start + AHEAD_BINS)
@@ -185,8 +190,10 @@ class House:
         return dt_util.as_local(found).replace(second=0, microsecond=0) if found else None
 
     # -- the forecasts and the calendars ------------------------------------------------------------
-    async def _async_ask(self, domain: str, service: str, entity_id: str, data: dict[str, Any]) -> dict[str, Any]:
-        """The answer of an action for one entity; nothing when it fails, told once."""
+    async def _async_ask(
+        self, domain: str, service: str, entity_id: str, data: dict[str, Any]
+    ) -> dict[str, Any] | None:
+        """The answer of an action for one entity; None when it fails, told once."""
         try:
             answer = await self.hass.services.async_call(
                 domain, service, {"entity_id": entity_id, **data}, blocking=True, return_response=True
@@ -195,22 +202,34 @@ class House:
             if entity_id not in self._quiet:
                 self._quiet.add(entity_id)
                 _LOGGER.warning("%s did not answer %s.%s: %s", entity_id, domain, service, type(err).__name__)
-            return {}
+            return None
         self._quiet.discard(entity_id)
         found = (answer or {}).get(entity_id)
-        return found if isinstance(found, dict) else {}
+        return found if isinstance(found, dict) else None
 
-    async def _async_forecasts(self) -> None:
+    async def _async_list(
+        self, domain: str, service: str, entity_id: str, data: dict[str, Any], name: str, kind: str
+    ) -> tuple[list[dict[str, Any]], bool]:
+        """The list an entity gives, and whether it is fresh: else the last one known, asked again soon."""
+        answer = await self._async_ask(domain, service, entity_id, data) if self._state(entity_id) else None
+        if answer is None:
+            self._again = UPDATE
+            return self._kept.get((entity_id, kind), []), False
+        self._kept[entity_id, kind] = found = answer.get(name) or []
+        return found, True
+
+    async def _async_forecasts(self, now: datetime) -> None:
         entity_id = self.settings.get(CONF_WEATHER)
-        self._hours, self._days = (), ()
-        if not entity_id or not (state := self._state(entity_id)):
+        if not entity_id:
             return
-        features = int(state.attributes.get("supported_features", 0))
+        state = self._state(entity_id)
+        # Away: both are asked, for what is known of them.
+        features = int(state.attributes.get("supported_features", 0)) if state else 3
         # 1: by day, 2: by hour (WeatherEntityFeature).
         if features & 2:
-            found = (await self._async_ask("weather", "get_forecasts", entity_id, {"type": "hourly"})).get(
-                "forecast"
-            ) or []
+            found, fresh = await self._async_list(
+                "weather", "get_forecasts", entity_id, {"type": "hourly"}, "forecast", "hourly"
+            )
             self._hours = tuple(
                 Hour(
                     dt_util.as_local(at),
@@ -220,11 +239,12 @@ class House:
                 )
                 for item in found[:48]
                 if (at := dt_util.parse_datetime(str(item.get("datetime"))))
+                and (fresh or dt_util.as_local(at) > now - timedelta(hours=1))
             )
         if features & 1:
-            found = (await self._async_ask("weather", "get_forecasts", entity_id, {"type": "daily"})).get(
-                "forecast"
-            ) or []
+            found, fresh = await self._async_list(
+                "weather", "get_forecasts", entity_id, {"type": "daily"}, "forecast", "daily"
+            )
             self._days = tuple(
                 Day(
                     dt_util.as_local(at).date(),
@@ -234,16 +254,17 @@ class House:
                 )
                 for item in found[:10]
                 if (at := dt_util.parse_datetime(str(item.get("datetime"))))
+                and (fresh or dt_util.as_local(at).date() >= now.date())
             )
 
     async def _async_events(self, calendars: list[str], start: datetime, end: datetime) -> list[Event]:
         found: list[Event] = []
         span = {"start_date_time": start.isoformat(), "end_date_time": end.isoformat()}
         for number, entity_id in enumerate(calendars):
-            if not self._state(entity_id):
-                continue
-            answer = await self._async_ask("calendar", "get_events", entity_id, span)
-            for item in (answer.get("events") or [])[:300]:
+            items, _ = await self._async_list(
+                "calendar", "get_events", entity_id, span, "events", f"events {(end - start).days}"
+            )
+            for item in items[:300]:
                 found += _days_of(item, CALENDAR_INKS[number % len(CALENDAR_INKS)], start.date(), end.date())
         unique = {(event.on, event.start, event.title.casefold()): event for event in reversed(found)}
         return sorted(

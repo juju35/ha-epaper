@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- The house is read every 5 minutes: with nothing followed that changed, the forecasts, the calendars and the date stayed those of the last change
+- A weather service or a calendar that is away for a moment keeps its last forecasts and events, and is asked again 5 minutes later
+- The key of a TRMNL is given on the local network only, and not again once the device has used it; to set the same device up again, press **Pair another device** first
+
 ## 1.0.0 - 2026-12-24
 
 ### Features

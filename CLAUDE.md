@@ -64,7 +64,7 @@ Keep the `## Supported integrations` section (title verbatim): the table of the 
 
 ## Security and privacy
 - A display cannot sign in: the address of a picture holds a secret (`Memory.token`), compared in constant time. No address, key, name or event in the log, the errors or the diagnostics; tests check them.
-- A TRMNL is only served with its MAC address **and** its key. It takes a display that waits for one, never one that is taken.
+- A TRMNL is only served with its MAC address **and** its key. It takes a display that waits for one, never one that is taken. The key is told on the local network only (`_at_home`), and not again once the device has used it (`Memory.paired`).
 - Never answer `update_firmware` or `reset_firmware` with true.
 
 ## Source layout

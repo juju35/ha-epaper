@@ -30,6 +30,8 @@ class Memory:
     style: str = ""
     mac: str = ""
     key: str = ""
+    # The device used its key: it is not given again.
+    paired: bool = False
 
 
 @dataclass(frozen=True)
