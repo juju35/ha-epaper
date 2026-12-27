@@ -4,7 +4,8 @@
 
 ### Fixes
 
-- Upright and small displays: the last line of a list that does not fit keeps its temperatures, date, state or hour; the number of lines left out stands beside it, and the weather no longer shows one (#4)
+- Upright and small displays: the last line of a list that does not fit keeps its temperatures, date, state or hour; the number of lines left out follows its text, and the weather no longer shows one (#4)
+- A forecast without a lowest temperature shows the highest alone, not a dash before it
 
 ## 1.0.1 - 2026-12-24
 

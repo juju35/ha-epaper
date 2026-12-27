@@ -9,7 +9,7 @@ from .canvas import Canvas
 from .gazette import engraving, front
 from .landscape import banner
 from .model import ICONS, Model
-from .parts import coming, every, head, hours, hours_flat, names, sky_colour, tomorrow_line
+from .parts import coming, every, head, hours, hours_flat, names, sky_colour, span, tomorrow_line
 from .scenes import landscape, sky_ink
 from .scenes import poster as scene
 from .words import Words
@@ -35,7 +35,7 @@ def rows(m: Model, w: Words, screen: str) -> list[Row]:
                 w.condition(day.condition),
                 sky_colour(day.condition),
                 ICONS.get(day.condition, "weather-cloudy"),
-                f"{w.degrees(day.low)} / {w.degrees(day.high)}",
+                span(day, w),
             )
             for day in m.days
             if day.on > m.today
@@ -100,10 +100,13 @@ def table(
         else:
             c.box(start, base - size * 0.82, 7, size, row.ink)
             start += 18
-        end = x + room - used - (8 if used else 0)
+        wide = x + room - start - used - (8 if used else 0)
         if count and number == fits - 1 and len(found) > fits:
-            end -= c.text(end, base, f"+{len(found) - fits}", "m", size - 2, anchor="rs") + 8
-        c.fit(start, base, row.text, "m", size, end - start)
+            more = f"+{len(found) - fits}"
+            wide -= c.width(more, "m", size - 2) + 8 + (size * 0.7 if used else 0)  # apart from the value
+            c.text(start + c.fit(start, base, row.text, "m", size, wide) + 8, base, more, "m", size - 2)
+        else:
+            c.fit(start, base, row.text, "m", size, wide)
         if step > 24:
             c.dots(x, base + step - size - 4 * step / 50, x + room)
 
