@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from .canvas import Canvas
-from .model import ICONS, RAIN, SNOW, Bin, Event, Hour, Model
+from .model import ICONS, RAIN, SNOW, Bin, Day, Event, Hour, Model
 from .words import Words
 
 
@@ -182,16 +182,16 @@ def agenda(
         c.fit(x + column + 28, y + most * step - size * 0.2, more, "cm", 20, room - column - 28)
 
 
+def span(day: Day, w: Words) -> str:
+    """The temperatures of a day, without the one the forecast does not give."""
+    return " / ".join(w.degrees(value) for value in (day.low, day.high) if value is not None)
+
+
 def tomorrow_line(m: Model, w: Words) -> list[tuple[str, str]]:
     """What tomorrow holds, as icons and short texts."""
     found = []
     if day := m.day(m.tomorrow):
-        found.append(
-            (
-                ICONS.get(day.condition, "weather-cloudy"),
-                " / ".join(w.degrees(value) for value in (day.low, day.high) if value is not None),
-            )
-        )
+        found.append((ICONS.get(day.condition, "weather-cloudy"), span(day, w)))
     if bins := m.bins_on(m.tomorrow):
         found.append(("trash-can-outline", names(bins)))
     found += [("calendar", " ".join(filter(None, (when(event, w), event.title)))) for event in m.events_on(m.tomorrow)]

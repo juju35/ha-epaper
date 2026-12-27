@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import re
 import sys
+from dataclasses import replace
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -16,6 +18,8 @@ import sample_house  # noqa: E402
 from draw import SCREENS, STYLES, Panel, Words, render  # noqa: E402
 from draw.canvas import ASSETS, Canvas, icons  # noqa: E402
 from draw.inks import INKS, tones  # noqa: E402
+from draw.model import Day  # noqa: E402
+from draw.narrow import Row, table  # noqa: E402
 
 LANGUAGES = {
     "en",
@@ -88,6 +92,49 @@ def test_long_names_stay_in_their_room() -> None:
     text = canvas.shorten("A very long name for a very small room", "m", 20, 100)
     assert text.endswith("…")
     assert canvas.width(text, "m", 20) <= 100
+
+
+@pytest.fixture
+def written(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Every text that is drawn."""
+    found: list[str] = []
+    text = Canvas.text
+
+    def spy(self: Canvas, x: float, y: float, words: str, *args: object, **options: object) -> float:
+        found.append(words)
+        return text(self, x, y, words, *args, **options)
+
+    monkeypatch.setattr(Canvas, "text", spy)
+    return found
+
+
+def test_last_line_keeps_its_value(written: list[str]) -> None:
+    """A list that does not fit keeps the value of its last line, and counts the others after its text."""
+    found = [Row("Wed", "A very long name for a very small room", right=f"{number}°") for number in range(9)]
+    table(Canvas(400, 300, "bw", 1), found, 10, 30, 380, 114, size=20, step=28)
+    assert [words for words in written if words.endswith("°")] == ["0°", "1°", "2°"]
+    assert written[-1] == "+6"
+    assert written[-2].startswith("A very long")
+
+
+@pytest.mark.parametrize("panel", [Panel(480, 800, "bw"), Panel(400, 300, "bw")], ids=["upright", "small"])
+@pytest.mark.parametrize("style", STYLES)
+def test_weather_counts_no_day(written: list[str], panel: Panel, style: str) -> None:
+    """The days of the forecast that do not fit are left out in silence."""
+    days = tuple(Day(sample_house.TODAY + timedelta(days=number), "cloudy", 20 + number, 10) for number in range(10))
+    render(panel, replace(sample_house.MODEL, days=days), Words(), "weather", style)
+    assert "10° / 23°" in written
+    assert not [words for words in written if re.fullmatch(r"\+\d+", words)]
+
+
+def test_forecast_without_lowest(written: list[str]) -> None:
+    """A temperature the forecast does not give leaves no dash."""
+    days = (Day(sample_house.TODAY + timedelta(days=1), "cloudy", 8),)
+    for panel, style in ((Panel(480, 800, "bw"), "poster"), (Panel(800, 600, "bw"), "gazette")):
+        written.clear()
+        render(panel, replace(sample_house.MODEL, days=days), Words(), "weather", style)
+        assert "8°" in written
+        assert "– / 8°" not in written
 
 
 def test_languages() -> None:

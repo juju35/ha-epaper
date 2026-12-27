@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from .canvas import Canvas
 from .model import ICONS, Event, Model
-from .parts import coming, every, head, names, sky_colour, tomorrow_line, when
+from .parts import coming, every, head, names, sky_colour, span, tomorrow_line, when
 from .scenes import landscape
 from .words import Words
 
@@ -135,7 +135,7 @@ def _days(m: Model, w: Words) -> list[tuple[str, str, str, str]]:
         (
             ICONS.get(item.condition, "weather-cloudy"),
             w.weekday(item.on).capitalize(),
-            f"{w.degrees(item.low)} / {w.degrees(item.high)}",
+            span(item, w),
             sky_colour(item.condition),
         )
         for item in m.days

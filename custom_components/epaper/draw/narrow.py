@@ -9,7 +9,7 @@ from .canvas import Canvas
 from .gazette import engraving, front
 from .landscape import banner
 from .model import ICONS, Model
-from .parts import coming, every, head, hours, hours_flat, names, sky_colour, tomorrow_line
+from .parts import coming, every, head, hours, hours_flat, names, sky_colour, span, tomorrow_line
 from .scenes import landscape, sky_ink
 from .scenes import poster as scene
 from .words import Words
@@ -35,7 +35,7 @@ def rows(m: Model, w: Words, screen: str) -> list[Row]:
                 w.condition(day.condition),
                 sky_colour(day.condition),
                 ICONS.get(day.condition, "weather-cloudy"),
-                f"{w.degrees(day.low)} / {w.degrees(day.high)}",
+                span(day, w),
             )
             for day in m.days
             if day.on > m.today
@@ -69,20 +69,26 @@ def rows(m: Model, w: Words, screen: str) -> list[Row]:
 
 
 def table(
-    c: Canvas, found: list[Row], x: float, y: float, room: float, bottom: float, *, size: float, step: float
+    c: Canvas,
+    found: list[Row],
+    x: float,
+    y: float,
+    room: float,
+    bottom: float,
+    *,
+    size: float,
+    step: float,
+    count: bool = True,
 ) -> None:
-    """Draw a list down to `bottom`."""
+    """Draw a list down to `bottom`. With `count`, the last line says how many are left out."""
     fits = max(1, int((bottom - y + step * 0.3) // step))
     hour = any(row.left for row in found)
     column = size * 3.05 if hour else 0
     for number, row in enumerate(found[:fits]):
         base = y + number * step
-        right = row.right
-        if number == fits - 1 and len(found) > fits:
-            right = f"+{len(found) - fits}"
         used = (
-            c.text(x + room, base, c.shorten(right, "cb", size - 2, room * 0.42), "cb", size - 2, anchor="rs")
-            if right
+            c.text(x + room, base, c.shorten(row.right, "cb", size - 2, room * 0.42), "cb", size - 2, anchor="rs")
+            if row.right
             else 0
         )
         if hour:
@@ -94,7 +100,13 @@ def table(
         else:
             c.box(start, base - size * 0.82, 7, size, row.ink)
             start += 18
-        c.fit(start, base, row.text, "m", size, x + room - start - used - (8 if used else 0))
+        wide = x + room - start - used - (8 if used else 0)
+        if count and number == fits - 1 and len(found) > fits:
+            more = f"+{len(found) - fits}"
+            wide -= c.width(more, "m", size - 2) + 8 + (size * 0.7 if used else 0)  # apart from the value
+            c.text(start + c.fit(start, base, row.text, "m", size, wide) + 8, base, more, "m", size - 2)
+        else:
+            c.fit(start, base, row.text, "m", size, wide)
         if step > 24:
             c.dots(x, base + step - size - 4 * step / 50, x + room)
 
@@ -139,7 +151,7 @@ def tall(c: Canvas, m: Model, w: Words, stamp: str, screen: str, style: str) -> 
     sky = screen in ("day", "weather") and bool(m.hours) and style != "poster"
     bottom = foot - (130 if sky else 20)
     if found:
-        table(c, found, 20, y, c.w - 40, bottom, size=size, step=step)
+        table(c, found, 20, y, c.w - 40, bottom, size=size, step=step, count=screen != "weather")
     else:
         c.fit(20, y, w("no_bins") if screen == "bins" else w("nothing"), "m", size, c.w - 40)
     if sky:
@@ -186,7 +198,7 @@ def medium(c: Canvas, m: Model, w: Words, stamp: str, screen: str) -> None:
     )
     found = rows(m, w, screen)
     if found:
-        table(c, found, 10, top + 57, c.w - 20, c.h - 18, size=20, step=28)
+        table(c, found, 10, top + 57, c.w - 20, c.h - 18, size=20, step=28, count=screen != "weather")
     else:
         c.fit(12, top + 64, w("no_bins") if screen == "bins" else w("nothing"), "m", 20, c.w - 24)
     c.box(0, c.h - 24, c.w, 24, "w")
