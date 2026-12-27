@@ -16,6 +16,7 @@ import sample_house  # noqa: E402
 from draw import SCREENS, STYLES, Panel, Words, render  # noqa: E402
 from draw.canvas import ASSETS, Canvas, icons  # noqa: E402
 from draw.inks import INKS, tones  # noqa: E402
+from draw.narrow import Row, table  # noqa: E402
 
 LANGUAGES = {
     "en",
@@ -88,6 +89,23 @@ def test_long_names_stay_in_their_room() -> None:
     text = canvas.shorten("A very long name for a very small room", "m", 20, 100)
     assert text.endswith("…")
     assert canvas.width(text, "m", 20) <= 100
+
+
+@pytest.mark.parametrize("count", [True, False])
+def test_last_line_keeps_its_value(monkeypatch: pytest.MonkeyPatch, count: bool) -> None:
+    """A list that does not fit keeps the value of its last line."""
+    written = []
+    text = Canvas.text
+
+    def spy(self: Canvas, x: float, y: float, words: str, *args: object, **options: object) -> float:
+        written.append(words)
+        return text(self, x, y, words, *args, **options)
+
+    monkeypatch.setattr(Canvas, "text", spy)
+    found = [Row("Wed", "A very long name for a very small room", right=f"{number}°") for number in range(9)]
+    table(Canvas(400, 300, "bw", 1), found, 10, 30, 380, 114, size=20, step=28, count=count)
+    assert [words for words in written if words.endswith("°")] == ["0°", "1°", "2°"]
+    assert ("+6" in written) is count
 
 
 def test_languages() -> None:

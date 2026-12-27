@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-12-27
+
+### Fixes
+
+- Upright and small displays: the last line of a list that does not fit keeps its temperatures, date, state or hour; the number of lines left out stands beside it, and the weather no longer shows one (#4)
+
 ## 1.0.1 - 2026-12-24
 
 ### Fixes
