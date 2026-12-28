@@ -56,7 +56,13 @@
             "model": "Modèle",
             "orientation": "Orientation",
             "style": "Style",
+            "masthead": "Nom du journal",
+            "no_masthead": "Masquer le nom du journal",
             "minutes": "Au plus une nouvelle image toutes les"
+          },
+          "data_description": {
+            "masthead": "Style journal seulement. Vide : le nom habituel.",
+            "no_masthead": "Le titre du jour prend sa place."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modèle",
             "orientation": "Orientation",
             "style": "Style",
+            "masthead": "Nom du journal",
+            "no_masthead": "Masquer le nom du journal",
             "minutes": "Au plus une nouvelle image toutes les"
+          },
+          "data_description": {
+            "masthead": "Style journal seulement. Vide : le nom habituel.",
+            "no_masthead": "Le titre du jour prend sa place."
           }
         },
         "size": {

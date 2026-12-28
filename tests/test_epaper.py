@@ -21,6 +21,7 @@ from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.epaper.const import DOMAIN, SUBENTRY
 from custom_components.epaper.diagnostics import async_get_config_entry_diagnostics
+from custom_components.epaper.display import masthead
 from custom_components.epaper.house import bin_ink
 
 from .conftest import FOLLOWED, NOW, display, start
@@ -355,6 +356,7 @@ async def test_flows(house: HomeAssistant, aioclient_mock: Any) -> None:
     flows = house.config_entries.subentries
     result = await flows.async_init((entry.entry_id, SUBENTRY), context={"source": SOURCE_USER})
     panel = {"name": "Hall", "model": "custom", "orientation": "portrait", "style": "gazette", "minutes": 30}
+    panel["masthead"] = "  The Maple\n Times "
     result = await flows.async_configure(result["flow_id"], panel)
     assert result["step_id"] == "size"
     result = await flows.async_configure(result["flow_id"], {"width": 960, "height": 640, "inks": "bwr"})
@@ -366,16 +368,25 @@ async def test_flows(house: HomeAssistant, aioclient_mock: Any) -> None:
     await house.async_block_till_done()
     shown = only(entry)
     assert (shown.name, shown.hung.panel.width, shown.hung.panel.height, shown.hung.turn) == ("Hall", 640, 960, 90)
+    assert shown.masthead == "The Maple Times"
 
     context = {"source": "reconfigure", "subentry_id": shown.id}
     result = await flows.async_init((entry.entry_id, SUBENTRY), context=context)
     result = await flows.async_configure(
-        result["flow_id"], {**panel, "name": "Wall", "model": "trmnl_x", "orientation": "landscape"}
+        result["flow_id"],
+        {**panel, "name": "Wall", "no_masthead": True, "model": "trmnl_x", "orientation": "landscape"},
     )
     result = await flows.async_configure(result["flow_id"], {"delivery": "trmnl"})
     assert result["reason"] == "reconfigure_successful"
     await house.async_block_till_done()
     assert (only(entry).name, only(entry).hung.panel.width) == ("Wall", 1872)
+    assert only(entry).masthead == ""
+
+
+def test_masthead_of_an_older_display() -> None:
+    """A display set up before the option keeps the usual name."""
+    assert masthead({}) is None
+    assert masthead({"masthead": " ", "no_masthead": False}) is None
 
 
 async def test_removed(house: HomeAssistant, hass_storage: dict[str, Any]) -> None:

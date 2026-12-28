@@ -56,7 +56,13 @@
             "model": "Modell",
             "orientation": "Tájolás",
             "style": "Stílus",
+            "masthead": "Az újság neve",
+            "no_masthead": "Az újság nevének elrejtése",
             "minutes": "Legfeljebb egy új kép ennyi időnként"
+          },
+          "data_description": {
+            "masthead": "Csak az újság stílusban. Üres: a szokásos név.",
+            "no_masthead": "A nap címsora kerül a helyére."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modell",
             "orientation": "Tájolás",
             "style": "Stílus",
+            "masthead": "Az újság neve",
+            "no_masthead": "Az újság nevének elrejtése",
             "minutes": "Legfeljebb egy új kép ennyi időnként"
+          },
+          "data_description": {
+            "masthead": "Csak az újság stílusban. Üres: a szokásos név.",
+            "no_masthead": "A nap címsora kerül a helyére."
           }
         },
         "size": {

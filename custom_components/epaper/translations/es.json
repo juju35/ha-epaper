@@ -56,7 +56,13 @@
             "model": "Modelo",
             "orientation": "Orientación",
             "style": "Estilo",
+            "masthead": "Nombre del periódico",
+            "no_masthead": "Ocultar el nombre del periódico",
             "minutes": "Como mucho una imagen nueva cada"
+          },
+          "data_description": {
+            "masthead": "Solo en el estilo periódico. Vacío: el nombre habitual.",
+            "no_masthead": "El titular ocupa su lugar."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modelo",
             "orientation": "Orientación",
             "style": "Estilo",
+            "masthead": "Nombre del periódico",
+            "no_masthead": "Ocultar el nombre del periódico",
             "minutes": "Como mucho una imagen nueva cada"
+          },
+          "data_description": {
+            "masthead": "Solo en el estilo periódico. Vacío: el nombre habitual.",
+            "no_masthead": "El titular ocupa su lugar."
           }
         },
         "size": {

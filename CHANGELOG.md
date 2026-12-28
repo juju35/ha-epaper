@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-28
+
+### Features
+
+- Newspaper style: give the newspaper a name of your own, or hide it to let the headline take its place, for each display (#6)
+
 ## 1.0.2 - 2026-12-27
 
 ### Fixes

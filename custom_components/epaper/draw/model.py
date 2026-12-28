@@ -113,6 +113,7 @@ class Model:
     alerts: tuple[Alert, ...] = ()
     sunrise: datetime | None = None
     sunset: datetime | None = None
+    masthead: str | None = None  # the name of the paper: None, the usual one; empty, none
 
     @property
     def today(self) -> date:

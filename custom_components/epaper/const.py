@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "epaper"
-VERSION: Final = "1.0.2"
+VERSION: Final = "1.1.0"
 SUBENTRY: Final = "display"
 
 # What is followed (the entry).
@@ -28,6 +28,9 @@ CONF_DELIVERY: Final = "delivery"
 CONF_ORIENTATION: Final = "orientation"
 CONF_STYLE: Final = "style"
 CONF_MINUTES: Final = "minutes"
+# The name at the top of the newspaper: empty, the usual one.
+CONF_MASTHEAD: Final = "masthead"
+CONF_NO_MASTHEAD: Final = "no_masthead"
 CONF_DEVICE: Final = "device"
 CONF_FRAME: Final = "frame"
 CONF_SCRIPT: Final = "script"

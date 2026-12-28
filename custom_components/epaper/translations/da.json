@@ -56,7 +56,13 @@
             "model": "Model",
             "orientation": "Retning",
             "style": "Stil",
+            "masthead": "Avisens navn",
+            "no_masthead": "Skjul avisens navn",
             "minutes": "Højst ét nyt billede hver"
+          },
+          "data_description": {
+            "masthead": "Kun i stilen avis. Tom: det sædvanlige navn.",
+            "no_masthead": "Overskriften tager dets plads."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Model",
             "orientation": "Retning",
             "style": "Stil",
+            "masthead": "Avisens navn",
+            "no_masthead": "Skjul avisens navn",
             "minutes": "Højst ét nyt billede hver"
+          },
+          "data_description": {
+            "masthead": "Kun i stilen avis. Tom: det sædvanlige navn.",
+            "no_masthead": "Overskriften tager dets plads."
           }
         },
         "size": {

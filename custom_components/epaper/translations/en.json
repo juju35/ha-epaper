@@ -56,7 +56,13 @@
             "model": "Model",
             "orientation": "Orientation",
             "style": "Style",
+            "masthead": "Name of the newspaper",
+            "no_masthead": "Hide the name of the newspaper",
             "minutes": "At most one new picture every"
+          },
+          "data_description": {
+            "masthead": "Newspaper style only. Empty: the usual name.",
+            "no_masthead": "The headline takes its place."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Model",
             "orientation": "Orientation",
             "style": "Style",
+            "masthead": "Name of the newspaper",
+            "no_masthead": "Hide the name of the newspaper",
             "minutes": "At most one new picture every"
+          },
+          "data_description": {
+            "masthead": "Newspaper style only. Empty: the usual name.",
+            "no_masthead": "The headline takes its place."
           }
         },
         "size": {
