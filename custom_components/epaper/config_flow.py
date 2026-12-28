@@ -17,6 +17,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     ConfigEntrySelector,
     ConfigEntrySelectorConfig,
     DeviceSelector,
@@ -46,8 +47,10 @@ from .const import (
     CONF_FRAME,
     CONF_HEIGHT,
     CONF_INKS,
+    CONF_MASTHEAD,
     CONF_MINUTES,
     CONF_MODEL,
+    CONF_NO_MASTHEAD,
     CONF_OPENINGS,
     CONF_ORIENTATION,
     CONF_ROOMS,
@@ -164,6 +167,8 @@ class DisplayFlow(ConfigSubentryFlow):
                 ),
                 vol.Required(CONF_ORIENTATION, default=ORIENTATIONS[0]): _choice(list(ORIENTATIONS), "orientation"),
                 vol.Required(CONF_STYLE, default=next(iter(STYLES))): _choice(list(STYLES), "style"),
+                vol.Optional(CONF_MASTHEAD): TextSelector(),
+                vol.Required(CONF_NO_MASTHEAD, default=False): BooleanSelector(),
                 vol.Required(CONF_MINUTES, default=DEFAULT_MINUTES): _number(5, 1440, "min"),
             }
         )

@@ -56,7 +56,13 @@
             "model": "Model",
             "orientation": "Orientácia",
             "style": "Štýl",
+            "masthead": "Názov novín",
+            "no_masthead": "Skryť názov novín",
             "minutes": "Najviac jeden nový obrázok každých"
+          },
+          "data_description": {
+            "masthead": "Len v štýle noviny. Prázdne: obvyklý názov.",
+            "no_masthead": "Jeho miesto zaberie titulok dňa."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Model",
             "orientation": "Orientácia",
             "style": "Štýl",
+            "masthead": "Názov novín",
+            "no_masthead": "Skryť názov novín",
             "minutes": "Najviac jeden nový obrázok každých"
+          },
+          "data_description": {
+            "masthead": "Len v štýle noviny. Prázdne: obvyklý názov.",
+            "no_masthead": "Jeho miesto zaberie titulok dňa."
           }
         },
         "size": {

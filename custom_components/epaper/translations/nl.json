@@ -56,7 +56,13 @@
             "model": "Model",
             "orientation": "Stand",
             "style": "Stijl",
+            "masthead": "Naam van de krant",
+            "no_masthead": "Naam van de krant verbergen",
             "minutes": "Hooguit één nieuw beeld per"
+          },
+          "data_description": {
+            "masthead": "Alleen in de stijl krant. Leeg: de gebruikelijke naam.",
+            "no_masthead": "De kop komt op die plaats."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Model",
             "orientation": "Stand",
             "style": "Stijl",
+            "masthead": "Naam van de krant",
+            "no_masthead": "Naam van de krant verbergen",
             "minutes": "Hooguit één nieuw beeld per"
+          },
+          "data_description": {
+            "masthead": "Alleen in de stijl krant. Leeg: de gebruikelijke naam.",
+            "no_masthead": "De kop komt op die plaats."
           }
         },
         "size": {

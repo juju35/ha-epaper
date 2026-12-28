@@ -7,6 +7,7 @@ pip install Pillow numpy && python3 scripts/screenshots.py
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -25,6 +26,11 @@ MODELS = {
     "week": sample_house.MODEL,
     "home": sample_house.OPEN,
 }
+# File: the house of its capture, when it is not that of its screen.
+OWN = {
+    "gazette-own-name": replace(sample_house.MODEL, masthead="The Maple Street Times"),
+    "gazette-no-name": replace(sample_house.MODEL, masthead=""),
+}
 # File: panel, screen, style, width in the README.
 SHOTS = {
     "landscape-day": (COLOUR, "day", "landscape"),
@@ -42,6 +48,8 @@ SHOTS = {
     "gazette-bins": (COLOUR, "bins", "gazette"),
     "gazette-week": (COLOUR, "week", "gazette"),
     "gazette-home": (COLOUR, "home", "gazette"),
+    "gazette-own-name": (COLOUR, "day", "gazette"),
+    "gazette-no-name": (COLOUR, "day", "gazette"),
     "trmnl-day": (MONO, "day", "landscape"),
     "trmnl-poster": (MONO, "day", "poster"),
     "trmnl-gazette": (MONO, "day", "gazette"),
@@ -76,7 +84,7 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     words = Words("en")
     for name, (panel, screen, style) in SHOTS.items():
-        model = MODELS[screen]
+        model = OWN.get(name) or MODELS[screen]
         picture = render(panel, model, words, screen, style, words.time(model.now)).image(pure=False).convert("RGB")
         framed(picture).save(OUT / f"{name}.png", optimize=True)
     for path in OUT.glob("*.png"):

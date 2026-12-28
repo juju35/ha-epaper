@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import hashlib
 import secrets
-from collections.abc import Callable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigSubentry
 from homeassistant.util import dt as dt_util
 
-from .const import AUTO, BINS_FROM, CONF_MINUTES, CONF_STYLE, DEFAULT_MINUTES
+from .const import AUTO, BINS_FROM, CONF_MASTHEAD, CONF_MINUTES, CONF_NO_MASTHEAD, CONF_STYLE, DEFAULT_MINUTES
 from .devices import TRMNL, URL, hung
 from .draw import Screen, render
 from .draw.model import Model
@@ -55,6 +55,11 @@ def pick(model: Model, wanted: str) -> str:
     return "day"
 
 
+def masthead(data: Mapping[str, Any]) -> str | None:
+    """The name of the newspaper: None, the usual one; empty, none."""
+    return "" if data.get(CONF_NO_MASTHEAD) else " ".join(str(data.get(CONF_MASTHEAD) or "").split()) or None
+
+
 class Display:
     """A display of the house."""
 
@@ -67,6 +72,7 @@ class Display:
         self.hung = hung(entry.data)
         self.memory.style = memory.style or entry.data[CONF_STYLE]
         self.minutes = int(entry.data.get(CONF_MINUTES, DEFAULT_MINUTES))
+        self.masthead = masthead(entry.data)
         self.drawn: Drawn | None = None
         self.sent: str | None = None
         self.failed = False
@@ -93,6 +99,7 @@ class Display:
     def draw(self, model: Model, words: Words, now: datetime, *, force: bool = False) -> Drawn | None:
         """Draw the screen again when what it tells changed. Runs outside the event loop."""
         screen = pick(model, self.memory.screen)
+        model = replace(model, masthead=self.masthead)
         new = self.drawn is None or self.drawn.screen != screen
         if not force and not new and self.drawn and now - self.drawn.at < timedelta(minutes=self.minutes):
             return None

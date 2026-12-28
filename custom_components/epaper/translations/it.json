@@ -56,7 +56,13 @@
             "model": "Modello",
             "orientation": "Orientamento",
             "style": "Stile",
+            "masthead": "Nome del giornale",
+            "no_masthead": "Nascondi il nome del giornale",
             "minutes": "Al massimo una nuova immagine ogni"
+          },
+          "data_description": {
+            "masthead": "Solo nello stile giornale. Vuoto: il nome abituale.",
+            "no_masthead": "Il titolo del giorno prende il suo posto."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modello",
             "orientation": "Orientamento",
             "style": "Stile",
+            "masthead": "Nome del giornale",
+            "no_masthead": "Nascondi il nome del giornale",
             "minutes": "Al massimo una nuova immagine ogni"
+          },
+          "data_description": {
+            "masthead": "Solo nello stile giornale. Vuoto: il nome abituale.",
+            "no_masthead": "Il titolo del giorno prende il suo posto."
           }
         },
         "size": {

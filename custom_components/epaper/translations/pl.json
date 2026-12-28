@@ -56,7 +56,13 @@
             "model": "Model",
             "orientation": "Orientacja",
             "style": "Styl",
+            "masthead": "Nazwa gazety",
+            "no_masthead": "Ukryj nazwę gazety",
             "minutes": "Najwyżej jeden nowy obraz co"
+          },
+          "data_description": {
+            "masthead": "Tylko w stylu gazety. Puste: zwykła nazwa.",
+            "no_masthead": "Jej miejsce zajmuje nagłówek dnia."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Model",
             "orientation": "Orientacja",
             "style": "Styl",
+            "masthead": "Nazwa gazety",
+            "no_masthead": "Ukryj nazwę gazety",
             "minutes": "Najwyżej jeden nowy obraz co"
+          },
+          "data_description": {
+            "masthead": "Tylko w stylu gazety. Puste: zwykła nazwa.",
+            "no_masthead": "Jej miejsce zajmuje nagłówek dnia."
           }
         },
         "size": {

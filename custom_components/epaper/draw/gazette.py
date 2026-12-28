@@ -22,6 +22,15 @@ def _ear(c: Canvas, x: float, icon: str, top: str, foot: str) -> None:
     c.fit(x + 49, 60, foot, "cm", 17, 70, least=0.8)
 
 
+def _dateline(c: Canvas, m: Model, w: Words, stamp: str, y: float) -> float:
+    """The date and the edition, between two lines. Returns where they end."""
+    c.box(16, y, c.w - 32, 3)
+    c.box(16, y + 25, c.w - 32, 1)
+    c.text(18, y + 20, w.sentence(w.full(m.today)), "cm", 17)
+    c.text(c.w - 18, y + 20, w("edition", stamp), "cm", 17, anchor="rs")
+    return y + 26
+
+
 def front(c: Canvas, m: Model, w: Words, stamp: str, title: str, sub: str) -> float:
     """The title of the paper, the date, the headline. Returns where the articles begin."""
     large = c.w > 600
@@ -29,15 +38,14 @@ def front(c: Canvas, m: Model, w: Words, stamp: str, title: str, sub: str) -> fl
     if large and m.temperature is not None:
         _ear(c, 16, ICONS.get(m.condition, "thermometer"), w.degrees(m.temperature), w.condition(m.condition))
         _ear(c, c.w - 142, "weather-night", w.degrees(today.low) if today else "–", w("tonight"))
-    name = w("gazette")
-    size = c.size_for(name, "sk", 44, c.w - (320 if large else 40), 18)
-    c.text(c.w / 2, 56 if large else 40, name, "sk", size, anchor="ms")
+    name = w("gazette") if m.masthead is None else m.masthead
+    if not name:
+        return _bare(c, m, w, stamp, title, sub, large)
+    # A name of one's own may carry accents on its capitals: lower on the narrow panels, to keep them on the paper.
+    most, room = 44 if large or m.masthead is None else 34, c.w - (320 if large else 40)
+    c.fit(c.w / 2, 56 if large else 40, name, "sk", most, room, anchor="ms", least=18 / most)
     y = 82.0 if large else 54.0
-    c.box(16, y, c.w - 32, 3)
-    c.box(16, y + 25, c.w - 32, 1)
-    c.text(18, y + 20, w.sentence(w.full(m.today)), "cm", 17)
-    c.text(c.w - 18, y + 20, w("edition", stamp), "cm", 17, anchor="rs")
-    y += 26
+    y = _dateline(c, m, w, stamp, y)
     size = c.size_for(title, "sk", 54 if large else 40, c.w - 40, 32 if large else 28)
     lines = c.lines(title, "sk", size, c.w - 40, 1 if large else 2)
     for line in lines:
@@ -46,6 +54,22 @@ def front(c: Canvas, m: Model, w: Words, stamp: str, title: str, sub: str) -> fl
     y += size * 0.27
     if sub:
         y += 20
+        c.fit(c.w / 2, y, sub, "m", 20, c.w - 40, anchor="ms")
+    return y + 12
+
+
+def _bare(c: Canvas, m: Model, w: Words, stamp: str, title: str, sub: str, large: bool) -> float:
+    """Without the name of the paper: the headline takes its place, the date under it."""
+    room = c.w - (320 if large else 40)
+    size = c.size_for(title, "sk", 54 if large else 40, room, 26)
+    lines = c.lines(title, "sk", size, room, 2)
+    y = (58 if len(lines) == 1 else 36) if large else 40
+    for number, line in enumerate(lines):
+        c.text(c.w / 2, y + number * (size + 2), line, "sk", size, "r", "ms")
+    y = 82.0 if large else y + (len(lines) - 1) * (size + 2) + 14
+    y = _dateline(c, m, w, stamp, y)
+    if sub:
+        y += 24
         c.fit(c.w / 2, y, sub, "m", 20, c.w - 40, anchor="ms")
     return y + 12
 

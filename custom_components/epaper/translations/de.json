@@ -56,7 +56,13 @@
             "model": "Modell",
             "orientation": "Ausrichtung",
             "style": "Stil",
+            "masthead": "Name der Zeitung",
+            "no_masthead": "Namen der Zeitung ausblenden",
             "minutes": "Höchstens ein neues Bild alle"
+          },
+          "data_description": {
+            "masthead": "Nur im Stil Zeitung. Leer: der übliche Name.",
+            "no_masthead": "Die Schlagzeile nimmt seinen Platz ein."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modell",
             "orientation": "Ausrichtung",
             "style": "Stil",
+            "masthead": "Name der Zeitung",
+            "no_masthead": "Namen der Zeitung ausblenden",
             "minutes": "Höchstens ein neues Bild alle"
+          },
+          "data_description": {
+            "masthead": "Nur im Stil Zeitung. Leer: der übliche Name.",
+            "no_masthead": "Die Schlagzeile nimmt seinen Platz ein."
           }
         },
         "size": {

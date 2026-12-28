@@ -56,7 +56,13 @@
             "model": "Modell",
             "orientation": "Riktning",
             "style": "Stil",
+            "masthead": "Tidningens namn",
+            "no_masthead": "Dölj tidningens namn",
             "minutes": "Högst en ny bild var"
+          },
+          "data_description": {
+            "masthead": "Bara i stilen tidning. Tomt: det vanliga namnet.",
+            "no_masthead": "Rubriken tar dess plats."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modell",
             "orientation": "Riktning",
             "style": "Stil",
+            "masthead": "Tidningens namn",
+            "no_masthead": "Dölj tidningens namn",
             "minutes": "Högst en ny bild var"
+          },
+          "data_description": {
+            "masthead": "Bara i stilen tidning. Tomt: det vanliga namnet.",
+            "no_masthead": "Rubriken tar dess plats."
           }
         },
         "size": {

@@ -204,3 +204,20 @@ def test_icons_exist() -> None:
             )
         ):
             assert name in known, name
+
+
+@pytest.mark.parametrize("panel", PANELS, ids=lambda panel: f"{panel.width}x{panel.height}")
+@pytest.mark.parametrize("model", [sample_house.MODEL, sample_house.OPEN, sample_house.EMPTY])
+def test_name_of_the_newspaper(written: list[str], panel: Panel, model: object) -> None:
+    """A name of one's own replaces the usual one, cut when too long; none leaves the headline."""
+    usual = Words()("gazette")
+    for screen in SCREENS:
+        written.clear()
+        render(panel, model, Words(), screen, "gazette")
+        named = usual in written
+        for name, shown in (("Épée News", "Épée News"), ("W" * 200, "…"), ("", "")):
+            written.clear()
+            render(panel, replace(model, masthead=name), Words(), screen, "gazette")
+            assert usual not in written
+            if named and name:
+                assert any(text.endswith(shown) for text in written)

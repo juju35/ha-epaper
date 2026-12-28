@@ -21,7 +21,7 @@ Home Assistant integration that draws ready-made screens for **e-paper displays*
 ## Features
 
 - **Five screens**: the day, the weather, the bins to put out, the week, the house. Left on *Automatic*, a display shows the day, the bins from 17:00 on the eve of a collection, and the house when a door or a window stays open
-- **Three styles**: landscape, poster and newspaper, one per display
+- **Three styles**: landscape, poster and newspaper, one per display; the newspaper takes the name you give it, or none
 - **A landscape that follows the house**: sun, clouds, rain, snow, night with its lit windows, and the bin of the right colour at the gate
 - **One sentence first**: what is open or leaking, then the bins, then the rain or the snow to come, then the next event
 - **Made for the paper**: flat inks and still patterns, sharp letters, no shade the panel cannot print. Black and white, red, yellow, 6 or 7 colours, 4 or 16 greys
@@ -100,6 +100,8 @@ Or manually:
 | Model | | The size, the inks and the usual way to it. *Another panel…* asks for them |
 | Orientation | horizontal | Horizontal or vertical, upside down if needed |
 | Style | landscape | Landscape, poster or newspaper. The small panels have one style |
+| Name of the newspaper | the usual one | Newspaper style only: a name of your own at the top of the page |
+| Hide the name of the newspaper | off | Newspaper style only: the headline takes its place |
 | At most one new picture every | 15 min | Also how long a TRMNL sleeps |
 
 **The colour of a bin** comes from its name, in the languages above: *yellow*, *recycling*, *glass*, *paper*, *food waste*… A colour in the name wins. The others are black.
@@ -242,7 +244,8 @@ To see a display in a dashboard, use a [picture entity card](https://www.home-as
 <table>
 <tr><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-day.png" alt="The day" width="400"><br>The day</td><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-weather.png" alt="The weather" width="400"><br>The weather</td></tr>
 <tr><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-bins.png" alt="The bins" width="400"><br>The bins</td><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-week.png" alt="The week" width="400"><br>The week</td></tr>
-<tr><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-home.png" alt="The house" width="400"><br>The house</td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-home.png" alt="The house" width="400"><br>The house</td><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-own-name.png" alt="With a name of your own" width="400"><br>With a name of your own</td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/gazette-no-name.png" alt="Without a name" width="400"><br>Without a name</td></tr>
 </table>
 
 ### TRMNL and TRMNL X

@@ -56,7 +56,13 @@
             "model": "Modelis",
             "orientation": "Novietojums",
             "style": "Stils",
+            "masthead": "Avīzes nosaukums",
+            "no_masthead": "Paslēpt avīzes nosaukumu",
             "minutes": "Ne vairāk kā viens jauns attēls ik pēc"
+          },
+          "data_description": {
+            "masthead": "Tikai avīzes stilā. Tukšs: parastais nosaukums.",
+            "no_masthead": "Tā vietu ieņem dienas virsraksts."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modelis",
             "orientation": "Novietojums",
             "style": "Stils",
+            "masthead": "Avīzes nosaukums",
+            "no_masthead": "Paslēpt avīzes nosaukumu",
             "minutes": "Ne vairāk kā viens jauns attēls ik pēc"
+          },
+          "data_description": {
+            "masthead": "Tikai avīzes stilā. Tukšs: parastais nosaukums.",
+            "no_masthead": "Tā vietu ieņem dienas virsraksts."
           }
         },
         "size": {

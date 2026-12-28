@@ -56,7 +56,13 @@
             "model": "Modelo",
             "orientation": "Orientação",
             "style": "Estilo",
+            "masthead": "Nome do jornal",
+            "no_masthead": "Ocultar o nome do jornal",
             "minutes": "No máximo uma nova imagem a cada"
+          },
+          "data_description": {
+            "masthead": "Só no estilo jornal. Vazio: o nome habitual.",
+            "no_masthead": "O título do dia ocupa o seu lugar."
           }
         },
         "reconfigure": {
@@ -66,7 +72,13 @@
             "model": "Modelo",
             "orientation": "Orientação",
             "style": "Estilo",
+            "masthead": "Nome do jornal",
+            "no_masthead": "Ocultar o nome do jornal",
             "minutes": "No máximo uma nova imagem a cada"
+          },
+          "data_description": {
+            "masthead": "Só no estilo jornal. Vazio: o nome habitual.",
+            "no_masthead": "O título do dia ocupa o seu lugar."
           }
         },
         "size": {
