@@ -96,12 +96,14 @@ class Display:
         for listener in list(self.listeners):
             listener()
 
-    def draw(self, model: Model, words: Words, now: datetime, *, force: bool = False) -> Drawn | None:
-        """Draw the screen again when what it tells changed. Runs outside the event loop."""
+    def draw(
+        self, model: Model, words: Words, now: datetime, *, force: bool = False, soon: bool = False
+    ) -> Drawn | None:
+        """Draw the screen again when what it tells changed: in its turn, or ``soon``. Runs outside the event loop."""
         screen = pick(model, self.memory.screen)
         model = replace(model, masthead=self.masthead)
         new = self.drawn is None or self.drawn.screen != screen
-        if not force and not new and self.drawn and now - self.drawn.at < timedelta(minutes=self.minutes):
+        if not (force or soon or new) and self.drawn and now - self.drawn.at < timedelta(minutes=self.minutes):
             return None
         read = (model, screen, self.memory.style)
         if not force and read == self._read:

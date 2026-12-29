@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- After a restart of Home Assistant, the first picture waits for the weather, the calendars and the other entities followed, instead of asking to choose what to follow until the next one. It waits 2 minutes at most once Home Assistant has started, 10 when nothing answers (#8)
+
 ## 1.1.0 - 2026-12-28
 
 ### Features

@@ -171,6 +171,9 @@ class TrmnlDisplayView(_TrmnlView):
             "firmware_url": None,
             "special_function": "none",
         }
+        if found and not found[1].drawn:
+            # Home Assistant is still starting: a device that wakes up now gets what is known, and comes back soon.
+            await found[0].async_show(found[1])
         if not found or not found[1].drawn:
             return self.json({"status": 202, "image_url": None, "filename": None, "refresh_rate": 60, **base})
         coordinator, display = found

@@ -5,20 +5,21 @@ from __future__ import annotations
 import asyncio
 import logging
 from dataclasses import asdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 import aiohttp
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
+from homeassistant.core import CALLBACK_TYPE, CoreState, Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.event import async_call_later, async_track_state_change_event
+from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
-from .const import DOMAIN, SUBENTRY, UPDATE
+from .const import DOMAIN, SETTLE, SETTLE_EMPTY, SUBENTRY, UPDATE
 from .deliver import PUSHED, SLOW_MINUTES, async_deliver
 from .display import Display, Memory
 from .draw.model import Model
@@ -44,6 +45,9 @@ class EpaperCoordinator(DataUpdateCoordinator[Model]):
         self._store: Store[dict[str, Any]] = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}", private=True)
         self._lock = asyncio.Lock()
         self._sending: set[str] = set()
+        # While Home Assistant starts, what is followed may not be there yet: the first picture waits for it (#8).
+        self.settled = hass.state is CoreState.running
+        self._started_at: datetime | None = None
 
     async def _async_setup(self) -> None:
         stored = await self._store.async_load() or {}
@@ -72,20 +76,61 @@ class EpaperCoordinator(DataUpdateCoordinator[Model]):
 
         return async_track_state_change_event(self.hass, self.house.followed, _changed)
 
+    @callback
+    def async_settle(self) -> CALLBACK_TYPE:
+        """Once Home Assistant has started, draw what still waits, even if something followed never answers."""
+        waits: list[CALLBACK_TYPE] = []
+
+        async def _again(_now: datetime) -> None:
+            if not self.settled:
+                await self.async_refresh()
+
+        async def _started(_hass: HomeAssistant) -> None:
+            self._started_at = dt_util.utcnow()
+            if not self.settled:
+                waits.extend(async_call_later(self.hass, wait, _again) for wait in (SETTLE, SETTLE_EMPTY))
+                await self.async_refresh()
+
+        @callback
+        def _stop() -> None:
+            for stop in (at_started, *waits):
+                stop()
+
+        at_started = async_at_started(self.hass, _started)
+        return _stop
+
+    def _ready(self) -> bool:
+        """Whether what is followed answers, or has been waited for long enough."""
+        if not (missing := self.house.missing):
+            return True
+        if self._started_at is None:
+            return False
+        limit = SETTLE if len(missing) < len(self.house.followed) else SETTLE_EMPTY
+        return dt_util.utcnow() - self._started_at >= limit
+
     async def _async_update_data(self) -> Model:
-        model = await self.house.async_read()
+        # The forecasts and the calendars asked too early are asked again for the first picture.
+        first = not self.settled
+        model = await self.house.async_read(force=first)
+        if first and not self._ready():
+            return model
+        self.settled = True
         for display in self.displays.values():
-            await self.async_show(display, model)
+            await self.async_show(display, model, soon=first)
         return model
 
-    async def async_show(self, display: Display, model: Model | None = None, *, force: bool = False) -> None:
+    async def async_show(
+        self, display: Display, model: Model | None = None, *, force: bool = False, soon: bool = False
+    ) -> None:
         """Draw a display again if it has something new to tell, then send it."""
         model = model or self.data
         if model is None:
             return
         async with self._lock:
             now = dt_util.now()
-            drawn = await self.hass.async_add_executor_job(lambda: display.draw(model, self.words, now, force=force))
+            drawn = await self.hass.async_add_executor_job(
+                lambda: display.draw(model, self.words, now, force=force, soon=soon)
+            )
             if drawn:
                 display.drawn = drawn
         display.tell()
@@ -130,6 +175,8 @@ class EpaperCoordinator(DataUpdateCoordinator[Model]):
 
     def wait(self, display: Display) -> int:
         """How long a display can sleep, in seconds: until the next picture, or just after midnight."""
+        if not self.settled:
+            return 60
         now = dt_util.now()
         midnight = dt_util.start_of_local_day(now + timedelta(days=1)) + timedelta(minutes=1)
         minutes = max(display.minutes, SLOW_MINUTES.get(display.hung.delivery, 1))

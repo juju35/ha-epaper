@@ -12,7 +12,8 @@ from unittest.mock import patch
 import pytest
 from homeassistant.components.media_source import async_resolve_media
 from homeassistant.config_entries import SOURCE_USER
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.core import CoreState, HomeAssistant, ServiceCall
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
@@ -110,6 +111,77 @@ async def test_reads_the_house_by_itself(house: HomeAssistant, freezer: Any) -> 
     async_fire_time_changed(house)
     await house.async_block_till_done(wait_background_tasks=True)
     assert entry.runtime_data.data.now > before
+
+
+async def test_first_picture_waits_for_the_house(house: HomeAssistant, freezer: Any) -> None:
+    """While Home Assistant starts, no screen asks to choose what to follow (#8)."""
+    states = {state.entity_id: state for state in house.states.async_all() if state.entity_id != "sun.sun"}
+    for entity_id in states:
+        house.states.async_remove(entity_id)
+    house.set_state(CoreState.starting)
+    entry = await start(house)
+    assert only(entry).drawn is None
+    assert only(entry).status == "waiting"
+    assert entry.runtime_data.wait(only(entry)) == 60
+    house.set_state(CoreState.running)
+    house.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+    await house.async_block_till_done(wait_background_tasks=True)
+    assert only(entry).drawn is None
+    # They come one after the other: the picture leaves with the last one, its forecasts and its events in it.
+    for entity_id, state in states.items():
+        assert only(entry).drawn is None
+        house.states.async_set(entity_id, state.state, state.attributes)
+        freezer.tick(timedelta(seconds=11))
+        async_fire_time_changed(house)
+        await house.async_block_till_done(wait_background_tasks=True)
+    assert only(entry).drawn
+    model = entry.runtime_data.data
+    assert model.hours
+    assert model.events
+    assert model.bins
+    assert model.rooms
+
+
+@pytest.mark.parametrize(("there", "minutes"), [(["weather.home"], 2), ([], 10)])
+async def test_first_picture_does_not_wait_forever(
+    house: HomeAssistant, freezer: Any, there: list[str], minutes: int
+) -> None:
+    """An entity that never comes back does not keep the display waiting."""
+    for state in house.states.async_all():
+        if state.entity_id not in there:
+            house.states.async_set(state.entity_id, "unavailable")
+    house.set_state(CoreState.starting)
+    entry = await start(house)
+    house.set_state(CoreState.running)
+    house.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+    await house.async_block_till_done(wait_background_tasks=True)
+    for passed in range(1, minutes + 1):
+        assert only(entry).drawn is None
+        freezer.tick(timedelta(minutes=1, seconds=1 if passed == minutes else 0))
+        async_fire_time_changed(house)
+        await house.async_block_till_done(wait_background_tasks=True)
+    assert only(entry).drawn
+
+
+async def test_trmnl_that_wakes_up_during_a_start(house: HomeAssistant, hass_client_no_auth: Any, freezer: Any) -> None:
+    """It gets what is known, comes back a minute later, and finds the whole picture without waiting its turn."""
+    weather = house.states.get("weather.home")
+    house.states.async_remove("weather.home")
+    house.set_state(CoreState.starting)
+    entry = await start(house, display(model="trmnl_og", delivery="trmnl"))
+    memory = only(entry).memory
+    memory.mac, memory.key = MAC, "key"
+    client = await hass_client_no_auth()
+    headers = {"ID": MAC, "Access-Token": "key"}
+    answer = await (await client.get("/api/epaper/trmnl/api/display", headers=headers)).json()
+    assert (answer["status"], answer["refresh_rate"]) == (0, 60)
+    house.states.async_set("weather.home", weather.state, weather.attributes)
+    freezer.tick(timedelta(seconds=11))
+    async_fire_time_changed(house)
+    await house.async_block_till_done(wait_background_tasks=True)
+    again = await (await client.get("/api/epaper/trmnl/api/display", headers=headers)).json()
+    assert again["filename"] != answer["filename"]
+    assert again["refresh_rate"] > 60
 
 
 async def test_what_is_away_keeps_what_it_told(house: HomeAssistant, freezer: Any) -> None:

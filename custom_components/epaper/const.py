@@ -43,6 +43,10 @@ AUTO: Final = "auto"
 BINS_FROM: Final = 17
 
 UPDATE: Final = timedelta(minutes=5)
+# How long the first picture waits, once Home Assistant has started, for what is followed to answer; and when nothing
+# at all does.
+SETTLE: Final = timedelta(minutes=2)
+SETTLE_EMPTY: Final = timedelta(minutes=10)
 FORECAST: Final = timedelta(minutes=15)
 AHEAD: Final = timedelta(days=8)
 AHEAD_BINS: Final = timedelta(days=35)

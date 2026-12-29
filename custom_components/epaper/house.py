@@ -133,6 +133,12 @@ class House:
             found += self.settings.get(key, [])
         return list(dict.fromkeys(found))
 
+    @property
+    def missing(self) -> list[str]:
+        """The entities followed that do not answer. Unknown is an answer: that of a sensor with nothing to tell."""
+        states = ((entity_id, self.hass.states.get(entity_id)) for entity_id in self.followed)
+        return [entity_id for entity_id, state in states if state is None or state.state == STATE_UNAVAILABLE]
+
     def conditions(self) -> dict[str, str]:
         """The names of the weather conditions, in the language of the house."""
         names = {key: async_translate_state(self.hass, key, "weather", None, None, None) for key in ICONS}

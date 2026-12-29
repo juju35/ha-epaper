@@ -104,6 +104,8 @@ Or manually:
 | Hide the name of the newspaper | off | Newspaper style only: the headline takes its place |
 | At most one new picture every | 15 min | Also how long a TRMNL sleeps |
 
+**After a restart of Home Assistant**, a display keeps its picture until all you follow answers, for 2 minutes at most once Home Assistant has started (10 when nothing answers). Then the new one is drawn.
+
 **The colour of a bin** comes from its name, in the languages above: *yellow*, *recycling*, *glass*, *paper*, *food waste*… A colour in the name wins. The others are black.
 
 ### TRMNL
