@@ -135,9 +135,8 @@ class House:
 
     @property
     def missing(self) -> list[str]:
-        """The entities followed that do not answer. Unknown is an answer: that of a sensor with nothing to tell."""
-        states = ((entity_id, self.hass.states.get(entity_id)) for entity_id in self.followed)
-        return [entity_id for entity_id, state in states if state is None or state.state == STATE_UNAVAILABLE]
+        """The entities followed that have nothing to tell: many are there, but unknown, before their first value."""
+        return [entity_id for entity_id in self.followed if not self._state(entity_id)]
 
     def conditions(self) -> dict[str, str]:
         """The names of the weather conditions, in the language of the house."""

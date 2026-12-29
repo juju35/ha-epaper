@@ -172,9 +172,14 @@ class TrmnlDisplayView(_TrmnlView):
             "special_function": "none",
         }
         if found and not found[1].drawn:
-            # Home Assistant is still starting: a device that wakes up now gets what is known, and comes back soon.
-            await found[0].async_show(found[1])
-        if not found or not found[1].drawn:
+            # Home Assistant is still starting: an error that a device tries again, its picture left on the paper. The
+            # 202 of an unknown device would replace it.
+            return self.json(
+                {"status": HTTPStatus.SERVICE_UNAVAILABLE},
+                status_code=HTTPStatus.SERVICE_UNAVAILABLE,
+                headers={"Retry-After": "60"},
+            )
+        if not found:
             return self.json({"status": 202, "image_url": None, "filename": None, "refresh_rate": 60, **base})
         coordinator, display = found
         if not display.memory.paired:

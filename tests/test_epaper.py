@@ -122,7 +122,6 @@ async def test_first_picture_waits_for_the_house(house: HomeAssistant, freezer: 
     entry = await start(house)
     assert only(entry).drawn is None
     assert only(entry).status == "waiting"
-    assert entry.runtime_data.wait(only(entry)) == 60
     house.set_state(CoreState.running)
     house.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
     await house.async_block_till_done(wait_background_tasks=True)
@@ -164,24 +163,48 @@ async def test_first_picture_does_not_wait_forever(
 
 
 async def test_trmnl_that_wakes_up_during_a_start(house: HomeAssistant, hass_client_no_auth: Any, freezer: Any) -> None:
-    """It gets what is known, comes back a minute later, and finds the whole picture without waiting its turn."""
+    """It keeps its picture and tries again: no false screen, nor the one of a device that is not paired."""
     weather = house.states.get("weather.home")
-    house.states.async_remove("weather.home")
+    house.states.async_set("weather.home", "unknown")
     house.set_state(CoreState.starting)
     entry = await start(house, display(model="trmnl_og", delivery="trmnl"))
     memory = only(entry).memory
     memory.mac, memory.key = MAC, "key"
     client = await hass_client_no_auth()
-    headers = {"ID": MAC, "Access-Token": "key"}
-    answer = await (await client.get("/api/epaper/trmnl/api/display", headers=headers)).json()
-    assert (answer["status"], answer["refresh_rate"]) == (0, 60)
+    url, headers = "/api/epaper/trmnl/api/display", {"ID": MAC, "Access-Token": "key"}
+    answer = await client.get(url, headers=headers)
+    assert (answer.status, answer.headers["Retry-After"]) == (503, "60")
+    # Its key is still asked for: another device learns nothing
+    stranger = await client.get(url, headers={**headers, "Access-Token": "wrong"})
+    assert (stranger.status, (await stranger.json())["status"]) == (200, 202)
     house.states.async_set("weather.home", weather.state, weather.attributes)
     freezer.tick(timedelta(seconds=11))
     async_fire_time_changed(house)
     await house.async_block_till_done(wait_background_tasks=True)
-    again = await (await client.get("/api/epaper/trmnl/api/display", headers=headers)).json()
-    assert again["filename"] != answer["filename"]
-    assert again["refresh_rate"] > 60
+    assert (await (await client.get(url, headers=headers)).json())["status"] == 0
+
+
+async def test_a_start_sends_one_picture(house: HomeAssistant, freezer: Any) -> None:
+    """Whatever the order in which the house comes back, the paper changes once."""
+    states = [state for state in house.states.async_all() if state.entity_id != "sun.sun"]
+    for state in states:
+        house.states.async_set(state.entity_id, "unavailable")
+    house.set_state(CoreState.starting)
+    with patch("custom_components.epaper.coordinator.async_deliver") as deliver:
+        entry = await start(house, display(delivery="script", script="script.frame"))
+        for state in states:
+            house.states.async_set(state.entity_id, state.state, state.attributes)
+            freezer.tick(timedelta(seconds=11))
+            async_fire_time_changed(house)
+            await house.async_block_till_done(wait_background_tasks=True)
+        house.set_state(CoreState.running)
+        house.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+        await house.async_block_till_done(wait_background_tasks=True)
+        freezer.tick(timedelta(minutes=11))
+        async_fire_time_changed(house)
+        await house.async_block_till_done(wait_background_tasks=True)
+    assert only(entry).drawn
+    assert deliver.call_count == 1
 
 
 async def test_what_is_away_keeps_what_it_told(house: HomeAssistant, freezer: Any) -> None:

@@ -175,8 +175,6 @@ class EpaperCoordinator(DataUpdateCoordinator[Model]):
 
     def wait(self, display: Display) -> int:
         """How long a display can sleep, in seconds: until the next picture, or just after midnight."""
-        if not self.settled:
-            return 60
         now = dt_util.now()
         midnight = dt_util.start_of_local_day(now + timedelta(days=1)) + timedelta(minutes=1)
         minutes = max(display.minutes, SLOW_MINUTES.get(display.hung.delivery, 1))
