@@ -58,6 +58,7 @@ The pictures reach the displays this way:
 
 - Home Assistant 2025.8 or later
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -226,7 +227,7 @@ To see a display in a dashboard, use a [picture entity card](https://www.home-as
 - The screens show your calendars to whoever passes by. Choose what is followed accordingly.
 - The diagnostics hold no name, event, address or entity id.
 
-## Screens
+## Screenshots
 
 ### Landscape
 
@@ -270,6 +271,21 @@ To see a display in a dashboard, use a [picture entity card](https://www.home-as
 
 <p><img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/label-bins.png" alt="2.9 inches: the bins" width="250"> <img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/label-weather.png" alt="2.9 inches: the weather" width="250"> <img src="https://raw.githubusercontent.com/juju35/ha-epaper/main/screenshots/label-home.png" alt="2.9 inches: a room" width="250"></p>
 
+## How it works
+
+- **The house is read** every 5 minutes and at each change of an entity you follow; the forecasts and the calendars every 15 minutes.
+- **A picture is drawn only when it changes**, and no more often than the time set for the display. What jitters, such as a temperature, is rounded.
+- **A picture that could not be sent** leaves again at the next update.
+
+To debug:
+
+```yaml
+logger:
+  default: warning
+  logs:
+    custom_components.epaper: debug
+```
+
 ## Development
 
 ```bash
@@ -285,6 +301,37 @@ The drawings are in `custom_components/epaper/draw/`, which knows nothing of Hom
 1. Set the version in `custom_components/epaper/manifest.json` and `custom_components/epaper/const.py`
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-epaper/blob/main/CHANGELOG.md)
 3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
+
+## Translations
+
+The integration and its screens follow the language of Home Assistant. Currently supported:
+
+| Language | Code |
+|---|---|
+| Français | `fr` |
+| English | `en` |
+| Deutsch | `de` |
+| Español | `es` |
+| Српски (Serbian, Cyrillic) | `sr` |
+| Srpski (Serbian, Latin) | `sr-Latn` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (Portugal) | `pt` |
+| Polski | `pl` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
+
+Contributions for additional languages are welcome!
 
 ## License
 
